@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1c33">
+<title>Capítulo 12 — Trabalho e Potência | Colégio Nova Era • Sistema Farias Brito</title>
+<meta name="description" content="Material pedagógico interativo do Capítulo 12 — Trabalho e Potência. Física II, 1ª série, 3º Bimestre, Colégio Nova Era (Sistema Farias Brito). Prof. Anderson Daniel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f6fb;--paper2:#fff;--grid:#dbe5f2;--grid2:#c9d8ec;--ink:#152440;--ink2:#42536e;--navy:#0e1c33;--navy2:#132844;--red:#e8491f;--red-d:#b83512;--red-s:#fdeae2;--amber:#ffb524;--amber-s:#fff3d2;--green:#0f9d6b;--green-s:#def5ec;--blue:#2b62ea;--blue-s:#e4ecff;--sh:0 12px 34px rgba(21,36,64,.12);--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:26px 26px,26px 26px,130px 130px,130px 130px;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:86px 0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.12}
+a{color:var(--blue)}
+.mth{font-family:'JetBrains Mono',monospace;font-size:.94em;white-space:nowrap}
+.hl{background:linear-gradient(180deg,transparent 52%,rgba(255,181,36,.6) 52%,rgba(255,181,36,.6) 94%,transparent 94%);padding:0 .12em}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--grid2);border-radius:99px;padding:.28rem .8rem;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.chip.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#cfe0ff}
+.bdg{display:inline-block;border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:700}
+.bdg.b-blue{background:var(--blue-s);color:var(--blue)}.bdg.b-green{background:var(--green-s);color:var(--green)}.bdg.b-amber{background:var(--amber-s);color:#9a6a00}.bdg.b-red{background:var(--red-s);color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:.72rem 1.35rem;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--red-d);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 4px 0 rgba(21,36,64,.35)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1c46b8}.btn.blue:active{box-shadow:0 1px 0 #1c46b8}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.2rem;z-index:99;border-radius:0 0 10px 0;text-decoration:none;font-weight:600}.skip:focus{left:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(243,246,251,.96);border-bottom:1px solid var(--grid2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logoMark{display:grid;place-items:center;width:36px;height:36px;background:var(--navy);color:var(--amber);border-radius:9px;font-family:'JetBrains Mono';font-size:.72rem;transform:rotate(-4deg);transition:transform .3s}
+.logo:hover .logoMark{transform:rotate(4deg) scale(1.06)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{font-size:.83rem;font-weight:600;color:var(--ink2);text-decoration:none;padding:.4rem .7rem;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover{background:var(--blue-s);color:var(--blue)}.links a.on{background:var(--navy);color:#fff}
+.links a.homeLink{background:var(--amber);color:var(--navy);font-weight:700}.links a.homeLink:hover{background:#ffc94d;color:var(--navy)}
+#navProg{position:absolute;bottom:-1px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .1s linear}
+.hero{position:relative;background:var(--navy);color:#eaf1ff;padding:150px 0 90px;overflow:hidden;background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);background-size:30px 30px}
+.hero::after{content:"τ=F·d";position:absolute;right:-30px;top:-50px;font-family:'Bricolage Grotesque';font-weight:800;font-size:min(28vw,280px);color:transparent;-webkit-text-stroke:2px rgba(255,181,36,.13);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mask{display:block;overflow:hidden}.mask>span{display:block;transform:translateY(112%);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{max-width:54ch;color:#b9c9e6;font-size:1.05rem;margin-bottom:26px}
+.board{position:relative;background:var(--navy2);border:1px solid rgba(140,180,255,.2);border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.board-tag{position:absolute;top:-13px;left:22px;background:var(--amber);color:var(--navy);font-family:'JetBrains Mono';font-weight:700;font-size:.8rem;border-radius:8px;padding:.25rem .7rem;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#heroCanvas,#trabCanvas,#molaCanvas{width:100%;display:block;border-radius:10px}
+#trabCanvas,#molaCanvas{border:1px solid var(--grid2);background:#fff}
+.hvals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.hvals span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;border-radius:8px;padding:.22rem .55rem;background:rgba(255,255,255,.08)}
+.scrollcue{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#9db4dd;font-size:.85rem;text-decoration:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mq{background:var(--amber);color:var(--navy);overflow:hidden;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.mq-track{display:flex;gap:3rem;width:max-content;padding:.6rem 0;animation:mq 30s linear infinite;font-family:'JetBrains Mono';font-weight:700;font-size:.9rem;white-space:nowrap}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:14px}
+.snum{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(3.6rem,8vw,6rem);line-height:.9;color:transparent;-webkit-text-stroke:2.2px rgba(21,36,64,.3);user-select:none}
+.skick{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.shead h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800}
+.sintro{max-width:70ch;color:var(--ink2);margin-bottom:34px}
+.panel{background:var(--paper2);border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+h3.blk{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+h3.blk::before{content:"";width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg);flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .8rem;font-family:'Bricolage Grotesque';font-size:.85rem}
+.tbl td{padding:.5rem .8rem;border-bottom:1px solid var(--grid)}
+.tbl tr:hover td{background:var(--blue-s)}
+.note{border-left:6px solid var(--amber);background:var(--amber-s);border-radius:0 12px 12px 0;padding:14px 18px;font-size:.95rem}
+.note.red{border-color:var(--red);background:var(--red-s)}.note.green{border-color:var(--green);background:var(--green-s)}
+.note b.t{display:block;font-family:'Bricolage Grotesque';margin-bottom:2px}
+.desafio{border:2px dashed var(--blue);background:var(--blue-s);border-radius:12px;padding:0;margin-top:18px;overflow:hidden}
+.desafio summary{cursor:pointer;padding:12px 18px;font-family:'Bricolage Grotesque';font-weight:700;color:var(--blue);list-style:none;display:flex;align-items:center;gap:8px}
+.desafio summary::-webkit-details-marker{display:none}.desafio summary::after{content:"+";margin-left:auto;font-size:1.3rem;transition:transform .3s}
+.desafio[open] summary::after{transform:rotate(45deg)}
+.desafio .dbody{padding:0 18px 16px;font-size:.94rem}
+.desafio .dsol{margin-top:10px;background:#fff;border-left:5px solid var(--green);border-radius:0 10px 10px 0;padding:10px 14px}
+.qcard{position:relative;background:#fffdf4;border:1px solid #ead9b0;padding:26px 26px 20px;box-shadow:var(--sh);transform:rotate(-1.6deg);max-width:520px;transition:transform .35s}
+.qcard:hover{transform:rotate(0) scale(1.02)}
+.qcard::before{content:"";position:absolute;top:-13px;left:50%;width:98px;height:26px;background:rgba(255,181,36,.55);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
+.qcard p{font-style:italic;font-size:1.05rem;color:#4b4326}
+.qcard cite{display:block;margin-top:10px;font-style:normal;font-family:'Bricolage Grotesque';font-weight:700;font-size:.85rem;color:var(--red)}
+.sticky2{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}.sticky2 .stick{position:sticky;top:92px}
+.obj{display:flex;gap:14px;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:5px solid var(--blue);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.obj:hover{transform:translateX(6px);box-shadow:var(--sh);border-left-color:var(--red)}
+.obj .n{font-family:'JetBrains Mono';font-weight:700;color:var(--blue);flex:none}
+.obj .tags{margin-top:4px;display:flex;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st}
+.step{position:relative;padding:22px 22px 22px 66px;counter-increment:st;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:0}
+.step:first-child{border-left:1px solid rgba(21,36,64,.1);border-radius:14px 0 0 14px}.step:last-child{border-radius:0 14px 14px 0}
+.step::before{content:"0" counter(st);position:absolute;left:18px;top:20px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;color:var(--red)}
+.step h4{font-family:'Bricolage Grotesque';font-size:1rem;margin-bottom:4px}.step p{font-size:.86rem;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--red));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid var(--ink)}
+input:focus{outline:3px solid var(--blue-s);border-color:var(--blue)}
+.ctl{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ctl label{font-weight:600;font-size:.9rem;min-width:130px}
+.ctl output{font-family:'JetBrains Mono';font-weight:700;color:var(--red);min-width:80px;text-align:right}
+.idEq{background:#f2f6fc;border:1.5px solid var(--grid2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.idEq .lb{font-size:.75rem;font-weight:700;color:var(--ink2);display:block;margin-bottom:2px}
+.idEq b{font-family:'JetBrains Mono';font-size:1.25rem}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.82rem;font-weight:700;color:var(--ink2)}
+.brow .trackbar{flex:1;height:16px;background:#e3eaf4;border-radius:99px;overflow:hidden}
+.brow .trackbar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s ease}
+.qcard2{background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.qopt{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid var(--grid2);border-radius:12px;padding:.8rem 1.1rem;margin-bottom:10px;font:600 .98rem 'Instrument Sans',sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
+.qopt:hover{border-color:var(--blue);transform:translateX(4px)}
+.qopt.ok{background:var(--green-s);border-color:var(--green);color:var(--green)}
+.qopt.bad{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.qexp{display:none;background:var(--blue-s);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:.93rem}
+.qexp.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.fichas{columns:3;column-gap:22px}
+.ficha{position:relative;break-inside:avoid;background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:8px;padding:26px 20px 18px;margin-bottom:22px;box-shadow:var(--sh);transform:rotate(-.7deg)}
+.ficha:nth-child(even){transform:rotate(.8deg)}
+.ficha::before{content:"";position:absolute;top:-11px;left:24px;width:74px;height:22px;background:rgba(43,98,234,.25);transform:rotate(-3deg);border-radius:2px}
+.ficha h4{font-family:'Bricolage Grotesque';font-size:1.02rem;margin-bottom:10px;color:var(--red)}
+.ficha ul{list-style:none;font-size:.88rem}
+.ficha li{padding:.32rem 0;border-bottom:1px dashed var(--grid)}.ficha li:last-child{border:0}
+.bncc{background:#fff;border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:24px;transition:transform .3s,box-shadow .3s}
+.bncc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(21,36,64,.18)}
+.bncc .code{font-family:'JetBrains Mono';font-weight:700;background:var(--navy);color:var(--amber);border-radius:8px;padding:.3rem .7rem;display:inline-block;margin-bottom:10px;font-size:.85rem}
+.bncc p{font-size:.9rem;color:var(--ink2)}
+.bncc .in{margin-top:10px;font-size:.84rem;background:var(--green-s);border-radius:8px;padding:.5rem .7rem;color:var(--green);font-weight:600}
+footer{background:var(--navy);color:#b9c9e6;padding:70px 0 40px;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+footer .qcard{margin:0 auto 34px;max-width:560px}
+.fgrid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:28px;font-size:.86rem}
+.fgrid b{color:#fff}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:70;background:var(--navy);color:var(--amber);border:0;border-radius:12px;width:48px;height:48px;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s}
+#toTop.show{opacity:1;pointer-events:auto}#toTop:hover{transform:translateY(-4px)}
+.darksec{background:var(--navy);color:#dfe9fb;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.darksec .snum{-webkit-text-stroke-color:rgba(255,181,36,.4)}.darksec .sintro{color:#a9bde0}
+@media(max-width:960px){
+ .hero-grid,.grid2,.grid3,.sticky2{grid-template-columns:1fr}.sticky2 .stick{position:static}
+ .steps{grid-template-columns:1fr 1fr}.step{border-left:1px solid rgba(21,36,64,.1);border-top:0}
+ .fichas{columns:2}.hero{padding-top:120px}}
+@media(max-width:600px){.steps,.fichas{grid-template-columns:1fr;columns:1}.shead{flex-direction:column;align-items:flex-start;gap:6px}section{padding:64px 0}.ctl label{min-width:100px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}.mask>span{transform:none}.mq-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}}
+@media print{nav,.mq,#toTop,.scrollcue,.btn,.skip{display:none!important}body{background:#fff}section{padding:22px 0}.panel,.ficha,.bncc,.note,.qcard2{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.reveal{opacity:1!important;transform:none!important}.hero{padding:30px 0;background:#0e1c33;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#objetivos">Pular para o conteúdo</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo"><span class="logoMark">τ=F·d</span><span>Colégio Nova Era <small style="font-weight:500;color:var(--ink2)">· Física II</small></span></a>
+    <div class="links">
+      <a class="homeLink" href="index.html" title="Voltar à Central da Física">← Central</a>
+      <a href="#objetivos">Objetivos</a><a href="#s121">12.1</a><a href="#s122">12.2</a><a href="#s123">12.3</a><a href="#s124">12.4</a><a href="#s125">12.5</a><a href="#exercicios">Exercícios</a><a href="#resumo">Resumo</a><a href="#bncc">BNCC</a>
+    </div>
+  </div>
+  <div id="navProg"></div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="chip dark">Colégio Nova Era</span><span class="chip dark">Sistema Farias Brito</span>
+        <span class="chip dark">Física II · 3º Bimestre</span><span class="chip dark">Capítulo 12</span>
+      </div>
+      <h1>
+        <span class="mask"><span style="--d:.05s">Força que desloca,</span></span>
+        <span class="mask"><span style="--d:.18s">energia que flui:</span></span>
+        <span class="mask"><span style="--d:.31s"><em>Trabalho e Potência</em></span></span>
+      </h1>
+      <p class="lead">Na Física, <b>trabalho</b> não é esforço — é força que desloca. Da caixa empurrada à mola esticada, entenda τ = F·d·cosθ, as forças conservativas e a potência que mede a rapidez de transformar energia.</p>
+      <div class="note green" style="background:rgba(255,255,255,.08);border-color:var(--amber);color:#ffe3a1"><b class="t" style="color:#fff">🧭 Temas do capítulo</b>12.1 Força constante · 12.2 Força qualquer · 12.3 Peso e elástica · 12.4 Potência · 12.5 Rendimento</div>
+      <br><a class="scrollcue" href="#s121">Começar pelo tema 12.1 &nbsp;⌄</a>
+    </div>
+    <div class="board reveal">
+      <span class="board-tag">força e deslocamento</span>
+      <canvas id="heroCanvas" height="400" role="img" aria-label="Bloco sendo puxado por uma força inclinada ao longo de um deslocamento"></canvas>
+      <div class="hvals">
+        <span style="color:#ffd27a">τ = F·d·cosθ</span><span style="color:#7fdcb8">τ_P = m·g·h</span>
+        <span style="color:#ff9b7d">τ_el = k·x²/2</span><span style="color:#9db4ff">P = F·v</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mqTrack">
+  <span>τ = F·d·cosθ</span><span>◆</span><span>unidade: joule (J) = N·m</span><span>◆</span><span>motor: cosθ &gt; 0</span><span>◆</span><span>resistente: cosθ &lt; 0</span><span>◆</span><span>τ = área sob F×s</span><span>◆</span><span>τ_P = m·g·h</span><span>◆</span><span>τ_el = k·x²/2</span><span>◆</span><span>P = τ/Δt = F·v</span><span>◆</span><span>η = P_útil/P_total</span><span>◆</span>
+</div></div>
+
+<main>
+
+<section id="roteiro" style="padding:60px 0">
+  <div class="wrap">
+    <p class="skick reveal">Como estudar este capítulo</p>
+    <div class="steps reveal" data-d="1">
+      <div class="step"><h4>Leia &amp; anote</h4><p>Definições e fórmulas escritas à mão fixam melhor.</p></div>
+      <div class="step"><h4>Opere os simuladores</h4><p>Arraste força, deslocamento, ângulo e mola.</p></div>
+      <div class="step"><h4>Classifique o trabalho</h4><p>Motor, resistente ou nulo — sempre se pergunte.</p></div>
+      <div class="step"><h4>Teste-se no quiz</h4><p>14 questões comentadas fecham o percurso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="objetivos">
+  <div class="wrap sticky2">
+    <div class="stick">
+      <div class="shead"><span class="snum">🎯</span></div>
+      <p class="skick">Antes de empurrar</p>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px">Mapa de objetivos<br>do Capítulo 12</h2>
+      <p class="sintro" style="margin-bottom:24px">Quinze habilidades que você vai dominar. Use o mapa como <b>bússola de estudo</b>: cada uma indica o tema onde será desenvolvida.</p>
+      <div class="qcard reveal">
+        <p>“O trabalho afasta de nós três grandes males: o tédio, o vício e a necessidade.”</p>
+        <cite>— Voltaire (e, na Física, ainda transfere energia)</cite>
+      </div>
+    </div>
+    <div id="objList"></div>
+  </div>
+</section>
+
+<!-- ================= 12.1 ================= -->
+<section id="s121">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">12.1</span><div><p class="skick">Força que desloca</p><h2>Trabalho de uma força <span class="hl">constante</span></h2></div></header>
+    <p class="sintro reveal">No dia a dia, “trabalho” é esforço. Na Física, é mais preciso: só há trabalho quando a força <b>desloca</b> o corpo na direção dela. Segurar uma mala parada cansa, mas — fisicamente — não realiza trabalho.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">A definição</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">τ = F·d·cosθ</span></div>
+        <p style="font-size:.93rem;margin-bottom:10px">Onde <span class="mth">θ</span> é o ângulo entre a força e o deslocamento. Se a força é paralela ao deslocamento (<span class="mth">θ = 0</span>), <span class="mth">τ = F·d</span>.</p>
+        <table class="tbl"><thead><tr><th>Classificação</th><th>Condição</th><th>Exemplo</th></tr></thead><tbody>
+          <tr><td><span class="bdg b-green">Motor</span></td><td class="mth">cosθ &gt; 0 (0 ≤ θ &lt; 90°)</td><td>empurrar um carro</td></tr>
+          <tr><td><span class="bdg b-red">Resistente</span></td><td class="mth">cosθ &lt; 0 (90° &lt; θ ≤ 180°)</td><td>atrito freando</td></tr>
+          <tr><td><span class="bdg b-amber">Nulo</span></td><td class="mth">cosθ = 0 (θ = 90°)</td><td>normal, centrípeta</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Unidade</b>No SI, o trabalho é medido em <b>joule (J)</b>: <span class="mth">1 J = 1 N·m</span>. Também se usa erg, caloria e quilowatt-hora em outros contextos.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: a caixa puxada</summary>
+          <div class="dbody">
+            <p>Uma caixa é puxada com <span class="mth">F = 50 N</span> por <span class="mth">d = 4 m</span>, com a força a <span class="mth">60°</span> do deslocamento. Qual o trabalho?</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">τ = F·d·cos60° = 50·4·0,5 = 100 J</span>. Só a componente da força na direção do movimento realiza trabalho.</div>
+          </div>
+        </details>
+      </div>
+      <!-- CALCULADORA DE TRABALHO -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">📐 Simulador: calculadora de trabalho</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste força, deslocamento e ângulo — veja o trabalho e se ele é motor, resistente ou nulo.</p>
+        <div class="ctl"><label for="tF">força F (N)</label><input type="range" id="tF" min="0" max="100" step="5" value="50" aria-label="Força em newtons"><output id="tFO">50</output></div>
+        <div class="ctl"><label for="tD">deslocamento d (m)</label><input type="range" id="tD" min="0" max="10" step="0.5" value="4" aria-label="Deslocamento em metros"><output id="tDO">4</output></div>
+        <div class="ctl"><label for="tTh">ângulo θ (graus)</label><input type="range" id="tTh" min="0" max="180" step="5" value="0" aria-label="Ângulo em graus"><output id="tThO">0°</output></div>
+        <canvas id="trabCanvas" height="230" role="img" aria-label="Bloco com vetores de força e deslocamento"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">τ = F·d·cosθ</span><b id="tTau" style="color:var(--green)" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">Classificação</span><b id="tCls" style="font-size:1rem" aria-live="polite">—</b></div>
+        </div>
+        <div class="note" style="margin-top:12px"><b class="t">👁️ Leia o ângulo</b>Quando θ passa de 90°, o trabalho muda de sinal: a força deixa de ajudar e passa a atrapalhar o movimento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.2 ================= -->
+<section id="s122">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">12.2</span><div><p class="skick">Quando a força varia</p><h2>Trabalho de uma força <span class="hl">qualquer</span></h2></div></header>
+    <p class="sintro reveal">Se a força muda ao longo do deslocamento, <span class="mth">τ = F·d·cosθ</span> já não serve. A saída é olhar para o gráfico <span class="mth">F × s</span>: o trabalho é a <b>área</b> sob a curva.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">A área é o trabalho</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.15rem">τ = área sob a curva F × s</span></div>
+        <p style="font-size:.93rem;margin-bottom:10px">Para força constante, a “área” é um retângulo: <span class="mth">τ = F·d</span>. Para força variável, a área pode ser um triângulo, trapézio ou uma forma qualquer — e ainda assim é o trabalho.</p>
+        <table class="tbl"><thead><tr><th>Forma do gráfico</th><th>Área (trabalho)</th></tr></thead><tbody>
+          <tr><td>Retângulo (F constante)</td><td class="mth">F·d</td></tr>
+          <tr><td>Triângulo (F cresce de 0)</td><td class="mth">base·altura/2</td></tr>
+          <tr><td>Trapézio</td><td class="mth">(B+b)·h/2</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Acima ou abaixo do eixo?</b>Força positiva (área acima do eixo) dá trabalho positivo; força negativa (área abaixo) dá trabalho negativo. Some as áreas com sinal.</div>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">✍️ Exemplo guiado: área triangular</h3>
+        <p style="font-size:.93rem;margin-bottom:10px">Uma força cresce linearmente de <span class="mth">0</span> até <span class="mth">20 N</span> ao longo de <span class="mth">5 m</span>. Qual o trabalho?</p>
+        <div class="note green"><b class="t">Resolução</b>O gráfico é um triângulo de base <span class="mth">5 m</span> e altura <span class="mth">20 N</span>. Logo <span class="mth">τ = (5·20)/2 = 50 J</span>.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: o trapézio</summary>
+          <div class="dbody">
+            <p>Uma força varia de <span class="mth">10 N</span> a <span class="mth">30 N</span> ao longo de <span class="mth">4 m</span> (gráfico em trapézio). Qual o trabalho?</p>
+            <div class="dsol"><b>Resolução:</b> área do trapézio <span class="mth">τ = (10+30)/2 · 4 = 20·4 = 80 J</span>.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.3 ================= -->
+<section id="s123">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">12.3</span><div><p class="skick">As forças que não ligam para o caminho</p><h2>Trabalho do peso e da <span class="hl">força elástica</span></h2></div></header>
+    <p class="sintro reveal">Algumas forças têm uma propriedade especial: o trabalho delas <b>não depende da trajetória</b>, só do ponto de partida e de chegada. São as <b>forças conservativas</b> — o peso e a força elástica.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Trabalho do peso</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">τ_P = m·g·h = P·h</span></div>
+        <p style="font-size:.93rem;margin-bottom:10px">Só importa a <b>altura</b> <span class="mth">h</span> entre o início e o fim — não o caminho. Subir uma escada ou uma rampa até a mesma altura dá o mesmo trabalho do peso.</p>
+        <table class="tbl"><thead><tr><th>Movimento</th><th>Trabalho do peso</th></tr></thead><tbody>
+          <tr><td>Descendo (h no sentido de P)</td><td><span class="bdg b-green">motor</span> <span class="mth">τ_P &gt; 0</span></td></tr>
+          <tr><td>Subindo (contra P)</td><td><span class="bdg b-red">resistente</span> <span class="mth">τ_P &lt; 0</span></td></tr>
+          <tr><td>Mesma altura</td><td><span class="bdg b-amber">nulo</span> <span class="mth">τ_P = 0</span></td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Força conservativa</b>Como o trabalho do peso independe da trajetória, ele é conservativo. O atrito, por outro lado, depende do caminho — é <b>dissipativo</b>.</div>
+      </div>
+      <!-- MOLA -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🌀 Simulador: força elástica (Lei de Hooke)</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Estique a mola e veja a força crescer proporcionalmente — e o trabalho (energia elástica) crescer com o quadrado.</p>
+        <div class="ctl"><label for="mK">constante k (N/m)</label><input type="range" id="mK" min="10" max="500" step="10" value="100" aria-label="Constante elástica em newtons por metro"><output id="mKO">100</output></div>
+        <div class="ctl"><label for="mX">deformação x (m)</label><input type="range" id="mX" min="0" max="1" step="0.05" value="0.5" aria-label="Deformação em metros"><output id="mXO">0,50</output></div>
+        <canvas id="molaCanvas" height="200" role="img" aria-label="Mola sendo esticada com um bloco na extremidade"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">F = k·x (Hooke)</span><b id="mF" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">τ_el = E_pe = k·x²/2</span><b id="mEp" style="color:var(--green)" aria-live="polite">—</b></div>
+        </div>
+        <div class="note" style="margin-top:12px"><b class="t">👁️ Repare</b>A força é <b>linear</b> em x, mas o trabalho é <b>quadrático</b>: dobrar a deformação quadruplica a energia armazenada. A força elástica também é conservativa.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.4 ================= -->
+<section id="s124">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">12.4</span><div><p class="skick">A rapidez de transformar energia</p><h2><span class="hl">Potência</span></h2></div></header>
+    <p class="sintro reveal">Dois motores podem realizar o mesmo trabalho, mas um mais rápido que o outro. A <b>potência</b> mede essa rapidez: quanto trabalho é feito por unidade de tempo.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Definições</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.15rem">P_m = τ/Δt&nbsp;&nbsp;&nbsp;e&nbsp;&nbsp;&nbsp;P = F·v</span></div>
+        <table class="tbl"><thead><tr><th>Conceito</th><th>Fórmula</th><th>Quando usar</th></tr></thead><tbody>
+          <tr><td>Potência média</td><td class="mth">P_m = τ/Δt</td><td>intervalo de tempo</td></tr>
+          <tr><td>Potência instantânea</td><td class="mth">P = F·v</td><td>um instante (v constante)</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Unidades</b>No SI, a potência é medida em <b>watt (W)</b>: <span class="mth">1 W = 1 J/s</span>. Também comuns: <span class="mth">1 cv ≈ 735 W</span>, <span class="mth">1 hp ≈ 746 W</span>. E <span class="mth">kWh</span> é unidade de <b>energia</b> (trabalho), não de potência!</div>
+      </div>
+      <!-- POTÊNCIA -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">⚡ Simulador: potência média</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Informe o trabalho realizado e o tempo gasto — veja a potência em watts e cavalos-vapor.</p>
+        <div class="ctl"><label for="pTau">trabalho τ (J)</label><input type="range" id="pTau" min="100" max="10000" step="100" value="2000" aria-label="Trabalho em joules"><output id="pTauO">2000</output></div>
+        <div class="ctl"><label for="pDt">tempo Δt (s)</label><input type="range" id="pDt" min="1" max="60" step="1" value="10" aria-label="Tempo em segundos"><output id="pDtO">10</output></div>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">P = τ/Δt</span><b id="pP" style="color:var(--green)" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">em cavalos-vapor</span><b id="pCv" aria-live="polite">—</b></div>
+        </div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: o elevador</summary>
+          <div class="dbody">
+            <p>Um elevador de <span class="mth">800 kg</span> sobe <span class="mth">15 m</span> em <span class="mth">10 s</span> com velocidade constante (g = 10 m/s²). Qual a potência útil do motor?</p>
+            <div class="dsol"><b>Resolução:</b> trabalho do motor = <span class="mth">m·g·h = 800·10·15 = 120000 J</span>. Potência <span class="mth">P = 120000/10 = 12000 W = 12 kW</span> (≈ 16,3 cv).</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 12.5 ================= -->
+<section id="s125">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">12.5</span><div><p class="skick">Nada é 100% perfeito</p><h2><span class="hl">Rendimento</span></h2></div></header>
+    <p class="sintro reveal">Toda máquina real perde parte da energia recebida — em calor, som, atrito. O <b>rendimento</b> mede a fração da potência total que vira potência útil.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Definição</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">η = P_útil / P_total</span></div>
+        <p style="font-size:.93rem;margin-bottom:10px">Como sempre há perdas, <span class="mth">P_útil &lt; P_total</span>, logo <span class="mth">η &lt; 1</span>. Em porcentagem, <span class="mth">η &lt; 100%</span>. Nenhuma máquina real é perfeita.</p>
+        <table class="tbl"><thead><tr><th>Máquina</th><th>Rendimento típico</th></tr></thead><tbody>
+          <tr><td>Motor elétrico</td><td>70–95%</td></tr>
+          <tr><td>Motor a gasolina</td><td>20–30%</td></tr>
+          <tr><td>Lâmpada incandescente</td><td>~5%</td></tr>
+          <tr><td>Lâmpada LED</td><td>~30–40%</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Para onde vai o resto?</b>A potência “perdida” não desaparece — vira calor, som e desgaste. A energia se conserva (1ª Lei); só se degrada em formas menos úteis.</div>
+      </div>
+      <!-- RENDIMENTO -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🔧 Simulador: rendimento de uma máquina</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste a potência total recebida e o rendimento — veja quanto vira útil e quanto se dissipa.</p>
+        <div class="ctl"><label for="rPt">P_total (W)</label><input type="range" id="rPt" min="100" max="5000" step="100" value="1000" aria-label="Potência total em watts"><output id="rPtO">1000</output></div>
+        <div class="ctl"><label for="rEta">rendimento η (%)</label><input type="range" id="rEta" min="1" max="99" step="1" value="70" aria-label="Rendimento em porcentagem"><output id="rEtaO">70%</output></div>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">P_útil = η·P_total</span><b id="rPu" style="color:var(--green)" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">P_dissipada</span><b id="rPd" style="color:var(--red)" aria-live="polite">—</b></div>
+        </div>
+        <div class="brow" style="margin-top:6px"><span>útil</span><div class="trackbar"><i id="rBarU" style="background:var(--green);width:70%"></i></div></div>
+        <div class="brow"><span>dissipada</span><div class="trackbar"><i id="rBarD" style="background:var(--red);width:30%"></i></div></div>
+        <div class="note green" style="margin-top:12px"><b class="t">⚖️ Balanço de energia</b><span class="mth">P_total = P_útil + P_dissipada</span>. A barra mostra como a energia se divide entre útil e perdida.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="exercicios" class="darksec">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">🏆</span><div><p class="skick" style="color:var(--amber)">Hora de brilhar</p><h2 style="color:#fff">Sala de exercícios</h2></div></header>
+    <p class="sintro reveal">14 questões comentadas cobrindo todos os objetivos do capítulo. Responda, leia cada comentário e tente o gabarito perfeito!</p>
+    <div class="quiz reveal" data-d="1">
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qcard2" id="qCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section id="resumo">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">✂️</span><div><p class="skick">Para colar no caderno</p><h2>Fichas de resumo do capítulo</h2></div></header>
+    <p class="sintro reveal">Dica: esta seção fica ótima <b>impressa</b> (Ctrl+P) para montar o caderno de revisão.</p>
+    <div class="fichas reveal" data-d="1">
+      <div class="ficha"><h4>1 · Trabalho (força constante)</h4><ul style="font-size:.85rem">
+        <li class="mth">τ = F·d·cosθ</li><li>Unidade: joule (J) = N·m</li><li>Motor: cosθ &gt; 0</li><li>Resistente: cosθ &lt; 0 · Nulo: cosθ = 0</li></ul></div>
+      <div class="ficha"><h4>2 · Força qualquer (gráfico)</h4><ul style="font-size:.85rem">
+        <li class="mth">τ = área sob F×s</li><li>Retângulo: F·d</li><li>Triângulo: base·altura/2</li><li>Área abaixo do eixo ⟹ τ &lt; 0</li></ul></div>
+      <div class="ficha"><h4>3 · Forças conservativas</h4><ul style="font-size:.85rem">
+        <li class="mth">τ_P = m·g·h</li><li class="mth">τ_el = k·x²/2</li><li>Não dependem da trajetória</li><li>Atrito é dissipativo</li></ul></div>
+      <div class="ficha"><h4>4 · Potência</h4><ul style="font-size:.85rem">
+        <li class="mth">P_m = τ/Δt</li><li class="mth">P = F·v</li><li>Unidade: watt (W) = J/s</li><li>1 cv ≈ 735 W · kWh é energia</li></ul></div>
+      <div class="ficha"><h4>5 · Rendimento</h4><ul style="font-size:.85rem">
+        <li class="mth">η = P_útil/P_total</li><li class="mth">η &lt; 1 (sempre)</li><li>P_total = P_útil + P_dissipada</li><li>Perdas viram calor/som</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BNCC ================= -->
+<section id="bncc" style="padding-top:30px">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">📜</span><div><p class="skick">Alinhamento oficial</p><h2>Habilidades BNCC mobilizadas</h2></div></header>
+    <p class="sintro reveal">Habilidades da Base Nacional Comum Curricular trabalhadas neste capítulo (descrições sintetizadas para fins didáticos — consulte o texto oficial da BNCC).</p>
+    <div class="grid2">
+      <div class="bncc reveal"><span class="code">EM13CNT101</span><span class="bdg b-blue">Energia</span>
+        <p>Analisar e representar transformações e conservações de energia em sistemas reais, quantificando trabalho, potência e eficiência energética.</p>
+        <div class="in">Neste capítulo: temas 12.1 a 12.3 — trabalho de forças constantes, variáveis, peso e elástica.</div></div>
+      <div class="bncc reveal" data-d="1"><span class="code">EM13CNT106</span><span class="bdg b-green">Riscos e benefícios</span>
+        <p>Avaliar riscos, benefícios e impactos de tecnologias e processos que envolvem energia e potência, posicionando-se com base em evidências.</p>
+        <div class="in">Neste capítulo: temas 12.4 e 12.5 — potência de motores e rendimento de máquinas.</div></div>
+      <div class="bncc reveal"><span class="code">EM13CNT301</span><span class="bdg b-red">Investigação</span>
+        <p>Construir questões, formular hipóteses, previsões e estimativas sobre fenômenos físicos, com base em observação, modelos e linguagem científica.</p>
+        <div class="in">Neste capítulo: cálculo e classificação de trabalho, potência e rendimento em situações-problema.</div></div>
+      <div class="bncc reveal" data-d="1"><span class="code">EM13CNT309</span><span class="bdg b-amber">Tecnologias</span>
+        <p>Identificar e avaliar os usos sociais de máquinas e tecnologias, considerando potência, rendimento, eficiência e impactos ambientais.</p>
+        <div class="in">Neste capítulo: tema 12.5 — rendimento de motores, lâmpadas e máquinas reais.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="qcard reveal"><p>“A energia não pode ser criada nem destruída, apenas transformada.”</p><cite>— princípio da conservação da energia</cite></div>
+    <div class="fgrid">
+      <div><b>Prof. Anderson Daniel</b> · Física<br>Capítulo 12 — Trabalho e Potência · 3º Bimestre</div>
+      <div style="text-align:center"><b>Colégio Nova Era</b><br>Sistema Farias Brito de Ensino</div>
+      <div style="text-align:right">Física II · 1ª série · Ensino Médio<br><a href="index.html" style="color:var(--amber)">← Central da Física</a> · <a href="#topo" style="color:var(--amber)">Voltar ao topo ↑</a></div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;margin-top:26px;color:#7d90b5">Material pedagógico interativo · Empurre, desloque, meça — todo trabalho transfere energia. 🔧</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fnum=(x,d=2)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+
+const navProg=$('#navProg');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  navProg.style.width=(p*100)+'%';
+  $('#toTop').classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){$$('.links a:not(.homeLink)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-40% 0px -50% 0px'});
+['objetivos','s121','s122','s123','s124','s125','exercicios','resumo','bncc'].forEach(id=>{const s=document.getElementById(id);if(s)secIO.observe(s)});
+$('#mqTrack').innerHTML+=$('#mqTrack').innerHTML;
+
+function arrow(ctx,x1,y1,x2,y2,color,w=4){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-13*Math.cos(a-0.4),y2-13*Math.sin(a-0.4));
+  ctx.lineTo(x2-13*Math.cos(a+0.4),y2-13*Math.sin(a+0.4));ctx.fill();
+}
+
+/* ================= HERO: BLOCO PUXADO ================= */
+(function(){
+  const cv=$('#heroCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,t=0;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-28;H=Math.min(400,Math.max(300,W*.8));
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const gy=H*0.72,bx=W/2,bw=100,bh=72,by=gy-bh;
+    ctx.strokeStyle='rgba(200,220,255,.75)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(W*0.08,gy);ctx.lineTo(W*0.92,gy);ctx.stroke();
+    ctx.lineWidth=1;
+    for(let x=W*0.08;x<W*0.92;x+=15){ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+9,gy+11);ctx.stroke();}
+    ctx.fillStyle='#cfe0ff';ctx.fillRect(bx-bw/2,by,bw,bh);
+    ctx.strokeStyle='#cfe0ff';ctx.strokeRect(bx-bw/2,by,bw,bh);
+    arrow(ctx,bx+bw/2+10,gy-10,bx+bw/2+90,gy-10,'#9db4ff');
+    const ang=RM?0.6:0.5+0.25*Math.sin(t);
+    const fx=bx+bw/2,fy=by+10,fl=95;
+    arrow(ctx,fx,fy,fx+fl*Math.cos(-ang),fy+fl*Math.sin(-ang),'#ffd27a');
+    ctx.strokeStyle='rgba(255,181,36,.6)';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(fx,fy,30,-ang,0);ctx.stroke();
+    ctx.font='700 13px JetBrains Mono';
+    ctx.fillStyle='#ffd27a';ctx.fillText('F',fx+fl*Math.cos(-ang)+6,fy+fl*Math.sin(-ang));
+    ctx.fillStyle='#9db4ff';ctx.fillText('d',bx+bw/2+50,gy-18);
+    ctx.fillStyle='#ffb524';ctx.fillText('θ',fx+34,fy-8);
+    ctx.fillStyle='rgba(255,255,255,.75)';ctx.font='700 14px JetBrains Mono';
+    ctx.fillText('τ = F·d·cosθ',W*0.5-60,H*0.2);
+  }
+  size();addEventListener('resize',()=>{size();draw()});
+  if(RM)draw();
+  else{(function anim(){t+=0.03;draw();requestAnimationFrame(anim)})()}
+})();
+
+/* ================= OBJETIVOS ================= */
+(function(){
+  const O=[["Distinguir o sentido cotidiano do termo trabalho do sentido físico","12.1"],["Conceituar trabalho de uma força constante (paralela e não paralela)","12.1"],["Classificar o trabalho em motor ou resistente","12.1"],["Apresentar as unidades de medida de trabalho e suas relações","12.1"],["Calcular o trabalho de força constante pelo gráfico F × s","12.2"],["Generalizar o cálculo do trabalho para uma força qualquer","12.2"],["Calcular o trabalho da força peso","12.3"],["Calcular o trabalho da força elástica","12.3"],["Constatar que peso e elástica são forças conservativas","12.3"],["Conceituar potência média","12.4"],["Conceituar potência instantânea","12.4"],["Relacionar potência com força e velocidade","12.4"],["Identificar as unidades de potência e suas relações","12.4"],["Compreender a ideia cotidiana de rendimento","12.5"],["Conceituar fisicamente o rendimento de uma máquina","12.5"]];
+  $('#objList').innerHTML=O.map((o,i)=>`<div class="obj reveal" data-d="${i%3}"><span class="n">${String(i+1).padStart(2,'0')}</span><div>${o[0]}<div class="tags"><span class="bdg b-blue">tema ${o[1]}</span></div></div></div>`).join('');
+  $$('#objList .reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+})();
+
+/* ================= CALCULADORA DE TRABALHO ================= */
+(function(){
+  const cv=$('#trabCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=230;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function up(){
+    const F=+$('#tF').value,d=+$('#tD').value,th=+$('#tTh').value;
+    $('#tFO').textContent=F;$('#tDO').textContent=d;$('#tThO').textContent=th+'°';
+    const tau=F*d*Math.cos(th*Math.PI/180);
+    $('#tTau').textContent=fnum(tau,1)+' J';
+    const c=Math.cos(th*Math.PI/180);
+    let txt,col;
+    if(Math.abs(c)<0.01){txt='Nulo (θ = 90°)';col='#9a6a00';}
+    else if(c>0){txt='Motor';col='#0f9d6b';}
+    else{txt='Resistente';col='#e8491f';}
+    $('#tCls').textContent=txt;$('#tCls').style.color=col;
+    ctx.clearRect(0,0,W,H);
+    const gy=H*0.7,bx=W*0.35,bw=70,bh=56,by=gy-bh;
+    ctx.strokeStyle='#152440';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(W*0.06,gy);ctx.lineTo(W*0.94,gy);ctx.stroke();
+    ctx.lineWidth=1;
+    for(let x=W*0.06;x<W*0.94;x+=13){ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+8,gy+10);ctx.stroke();}
+    ctx.fillStyle='#e4ecff';ctx.strokeStyle='#2b62ea';ctx.lineWidth=2;
+    ctx.fillRect(bx-bw/2,by,bw,bh);ctx.strokeRect(bx-bw/2,by,bw,bh);
+    const dLen=Math.min(d*12,160);
+    arrow(ctx,bx+bw/2+8,gy-8,bx+bw/2+8+dLen,gy-8,'#2b62ea');
+    const rad=th*Math.PI/180,fLen=Math.min(F*1.4,140);
+    arrow(ctx,bx,by+bh/2,bx+fLen*Math.cos(-rad),by+bh/2+fLen*Math.sin(-rad),'#ffb524',5);
+    ctx.strokeStyle='rgba(255,181,36,.6)';ctx.lineWidth=2;
+    if(th>5)ctx.beginPath(),ctx.arc(bx,by+bh/2,26,-rad,0),ctx.stroke();
+    ctx.font='700 12px JetBrains Mono';
+    ctx.fillStyle='#2b62ea';ctx.fillText('d',bx+bw/2+dLen/2,gy-16);
+    ctx.fillStyle='#b57e00';ctx.fillText('F',bx+fLen*Math.cos(-rad)+8,by+bh/2+fLen*Math.sin(-rad));
+  }
+  ['tF','tD','tTh'].forEach(id=>$('#'+id).addEventListener('input',up));
+  addEventListener('resize',()=>{size();up();});
+  size();up();
+})();
+
+/* ================= MOLA ================= */
+(function(){
+  const cv=$('#molaCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=200;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function spring(ctx,x1,x2,y,amp){
+    const seg=14,dx=(x2-x1)/seg;
+    ctx.beginPath();ctx.moveTo(x1,y);
+    for(let i=1;i<seg;i++){
+      const px=x1+dx*(i+0.0);
+      ctx.lineTo(px,y+(i%2?amp:-amp));
+    }
+    ctx.lineTo(x2,y);ctx.stroke();
+  }
+  function up(){
+    const k=+$('#mK').value,x=+$('#mX').value;
+    $('#mKO').textContent=k;$('#mXO').textContent=fnum(x,2);
+    const F=k*x,Ep=0.5*k*x*x;
+    $('#mF').textContent=fnum(F,1)+' N';
+    $('#mEp').textContent=fnum(Ep,1)+' J';
+    ctx.clearRect(0,0,W,H);
+    const cy=H/2;
+    ctx.fillStyle='#42536e';ctx.fillRect(W*0.08,cy-55,14,110);
+    const x0=W*0.08+14;
+    const xEnd=x0+70+x*60;
+    ctx.strokeStyle='#e8491f';ctx.lineWidth=3;
+    spring(ctx,x0,xEnd,cy,15);
+    ctx.fillStyle='#e4ecff';ctx.strokeStyle='#2b62ea';ctx.lineWidth=2;
+    ctx.fillRect(xEnd,cy-28,46,56);ctx.strokeRect(xEnd,cy-28,46,56);
+    arrow(ctx,x0+70,cy+45,xEnd,cy+45,'#2b62ea');
+    ctx.font='700 12px JetBrains Mono';
+    ctx.fillStyle='#2b62ea';ctx.fillText('x',x0+70+(xEnd-x0-70)/2,cy+38);
+  }
+  ['mK','mX'].forEach(id=>$('#'+id).addEventListener('input',up));
+  addEventListener('resize',()=>{size();up();});
+  size();up();
+})();
+
+/* ================= POTÊNCIA ================= */
+(function(){
+  function up(){
+    const tau=+$('#pTau').value,dt=+$('#pDt').value;
+    $('#pTauO').textContent=tau;$('#pDtO').textContent=dt;
+    const P=tau/dt;
+    $('#pP').textContent=fnum(P,1)+' W';
+    $('#pCv').textContent=fnum(P/735,3)+' cv';
+  }
+  ['pTau','pDt'].forEach(id=>$('#'+id).addEventListener('input',up));
+  up();
+})();
+
+/* ================= RENDIMENTO ================= */
+(function(){
+  function up(){
+    const Pt=+$('#rPt').value,eta=+$('#rEta').value;
+    $('#rPtO').textContent=Pt;$('#rEtaO').textContent=eta+'%';
+    const Pu=Pt*eta/100,Pd=Pt-Pu;
+    $('#rPu').textContent=fnum(Pu,1)+' W';
+    $('#rPd').textContent=fnum(Pd,1)+' W';
+    $('#rBarU').style.width=eta+'%';
+    $('#rBarD').style.width=(100-eta)+'%';
+  }
+  ['rPt','rEta'].forEach(id=>$('#'+id).addEventListener('input',up));
+  up();
+})();
+
+/* ================= QUIZ ================= */
+(function(){
+  const Q=[
+   {c:'Conceito',q:'Na Física, o trabalho de uma força é definido como:',o:['o esforço aplicado','força × deslocamento × cosθ','força × tempo','energia × tempo'],a:1,e:'τ = F·d·cosθ. Só há trabalho quando a força desloca o corpo na direção dela.'},
+   {c:'Unidades',q:'A unidade de trabalho no Sistema Internacional é:',o:['watt','newton','joule','pascal'],a:2,e:'Joule (J): 1 J = 1 N·m. O watt é unidade de potência, não de trabalho.'},
+   {c:'Fórmula',q:'Se θ = 0 (força paralela ao deslocamento), τ = F·d·cosθ se reduz a:',o:['0','F·d','−F·d','F/d'],a:1,e:'cos0° = 1, então τ = F·d·1 = F·d. Toda a força contribui para o deslocamento.'},
+   {c:'Classificação',q:'O trabalho é RESISTENTE quando:',o:['cosθ > 0','cosθ < 0','cosθ = 0','sempre'],a:1,e:'cosθ < 0 (θ entre 90° e 180°): a força se opõe ao movimento, como o atrito freando.'},
+   {c:'Classificação',q:'Uma força perpendicular ao deslocamento (θ = 90°) realiza trabalho:',o:['máximo','nulo','negativo','infinito'],a:1,e:'cos90° = 0 ⟹ τ = 0. É o caso da normal e da força centrípeta.'},
+   {c:'Gráfico',q:'O trabalho de uma força variável corresponde, no gráfico F × s, à:',o:['inclinação','área sob a curva','interseção com o eixo','perímetro'],a:1,e:'τ = área sob a curva F × s. Para força constante, essa área é um retângulo (F·d).'},
+   {c:'Peso',q:'O trabalho da força peso é dado por:',o:['m·g·h','m·v²','k·x','F·t'],a:0,e:'τ_P = m·g·h = P·h. Só depende da altura h entre início e fim.'},
+   {c:'Conservativas',q:'O trabalho do peso não depende da trajetória porque o peso é uma força:',o:['dissipativa','conservativa','nula','sempre motora'],a:1,e:'Forças conservativas (peso, elástica) dependem só dos pontos inicial e final. O atrito, dissipativo, depende do caminho.'},
+   {c:'Elástica',q:'A força elástica F = k·x é conhecida como:',o:['Lei de Newton','Lei de Hooke','Lei de Coulomb','Lei de Ohm'],a:1,e:'Lei de Hooke: a força da mola é proporcional à deformação x, com constante k.'},
+   {c:'Elástica',q:'O trabalho da força elástica (energia potencial elástica) é:',o:['k·x','k·x²/2','k²·x','x/k'],a:1,e:'τ_el = E_pe = k·x²/2. Cresce com o quadrado da deformação.'},
+   {c:'Potência',q:'A potência média é definida como:',o:['τ·Δt','τ/Δt','Δt/τ','τ+Δt'],a:1,e:'P_m = τ/Δt: trabalho por unidade de tempo. Mede a rapidez de transformar energia.'},
+   {c:'Potência',q:'A potência instantânea de uma força é dada por:',o:['F·v','F/v','v/F','F·d'],a:0,e:'P = F·v. Para v constante, é a força vezes a velocidade.'},
+   {c:'Unidades',q:'A unidade de potência no Sistema Internacional é:',o:['joule','watt','newton','cavalo-vapor'],a:1,e:'Watt (W): 1 W = 1 J/s. O cavalo-vapor (cv) também mede potência, mas não é SI.'},
+   {c:'Rendimento',q:'O rendimento η = P_útil/P_total de uma máquina real é:',o:['sempre maior que 1','sempre igual a 1','sempre menor que 1','sempre zero'],a:2,e:'Como sempre há perdas (calor, som, atrito), P_útil < P_total ⟹ η < 1. Nenhuma máquina real é 100% eficiente.'}
+  ];
+  let qi=0,score=0,answered=false;
+  const card=$('#qCard'),bar=$('#qBar');
+  function render(){
+    answered=false;const q=Q[qi];
+    bar.style.width=(qi/Q.length*100)+'%';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="bdg b-blue">${q.c}</span>
+        <span class="mth" style="font-size:.85rem;color:var(--ink2)">Questão ${qi+1} de ${Q.length} · Acertos: <b style="color:var(--green)">${score}</b></span>
+      </div>
+      <h3 style="font-size:1.15rem;margin-bottom:16px">${q.q}</h3>
+      ${q.o.map((o,i)=>`<button class="qopt" data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}
+      <div class="qexp" id="qExp"></div>
+      <div style="text-align:right;margin-top:14px"><button class="btn" id="qNext" disabled>${qi===Q.length-1?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+    card.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    $('#qNext').onclick=()=>{qi++;qi<Q.length?render():result()};
+  }
+  function pick(i){
+    if(answered)return;answered=true;const q=Q[qi],opts=card.querySelectorAll('.qopt');
+    opts.forEach(o=>o.style.cursor='default');
+    if(i===q.a){score++;opts[i].classList.add('ok')}
+    else{opts[i].classList.add('bad');opts[q.a].classList.add('ok')}
+    const ex=$('#qExp');
+    ex.innerHTML=`<b>${i===q.a?'✅ Isso aí!':'❌ Quase lá!'}</b> ${q.e}`;ex.classList.add('show');
+    $('#qNext').disabled=false;
+  }
+  function result(){
+    bar.style.width='100%';
+    const pct=Math.round(score/Q.length*100);
+    let msg=pct>=90?'🚀 Domínio TOTAL! Trabalho, potência e rendimento na ponta da língua.':
+            pct>=70?'💪 Muito bom! Revise as questões comentadas que errou.':
+            pct>=50?'📈 Bom caminho! Volte à calculadora de trabalho e ao simulador de mola.',
+            '🔧 Todo grande trabalho começa com um pequeno deslocamento. Refaça o percurso!';
+    card.innerHTML=`<div style="text-align:center;padding:16px 6px">
+      <p style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink2)">Resultado final</p>
+      <p class="bignum" style="font-size:3rem;margin:8px 0">${score}<span style="font-size:1.4rem;color:var(--ink2)">/${Q.length}</span></p>
+      <div class="qbar" style="max-width:280px;margin:0 auto 16px;background:#e2e9f3"><i style="width:${pct}%;background:linear-gradient(90deg,var(--blue),var(--green))"></i></div>
+      <p style="font-size:1.02rem;margin-bottom:20px">${msg}</p>
+      <button class="btn" id="qRe">🔄 Tentar novamente</button></div>`;
+    $('#qRe').onclick=()=>{qi=0;score=0;render()};
+  }
+  render();
+})();
+</script>
+</body>
+</html>

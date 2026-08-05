@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1c33">
+<title>Capítulo 10 — Forças de Atrito | Colégio Nova Era • Sistema Farias Brito</title>
+<meta name="description" content="Material pedagógico interativo do Capítulo 10 — Forças de Atrito. Física II, 1ª série, 3º Bimestre, Colégio Nova Era (Sistema Farias Brito). Prof. Anderson Daniel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f6fb;--paper2:#fff;--grid:#dbe5f2;--grid2:#c9d8ec;--ink:#152440;--ink2:#42536e;--navy:#0e1c33;--navy2:#132844;--red:#e8491f;--red-d:#b83512;--red-s:#fdeae2;--amber:#ffb524;--amber-s:#fff3d2;--green:#0f9d6b;--green-s:#def5ec;--blue:#2b62ea;--blue-s:#e4ecff;--sh:0 12px 34px rgba(21,36,64,.12);--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:26px 26px,26px 26px,130px 130px,130px 130px;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:86px 0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.12}
+a{color:var(--blue)}
+.mth{font-family:'JetBrains Mono',monospace;font-size:.94em;white-space:nowrap}
+.hl{background:linear-gradient(180deg,transparent 52%,rgba(255,181,36,.6) 52%,rgba(255,181,36,.6) 94%,transparent 94%);padding:0 .12em}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--grid2);border-radius:99px;padding:.28rem .8rem;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.chip.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#cfe0ff}
+.bdg{display:inline-block;border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:700}
+.bdg.b-blue{background:var(--blue-s);color:var(--blue)}.bdg.b-green{background:var(--green-s);color:var(--green)}.bdg.b-amber{background:var(--amber-s);color:#9a6a00}.bdg.b-red{background:var(--red-s);color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:.72rem 1.35rem;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--red-d);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 4px 0 rgba(21,36,64,.35)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1c46b8}.btn.blue:active{box-shadow:0 1px 0 #1c46b8}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.2rem;z-index:99;border-radius:0 0 10px 0;text-decoration:none;font-weight:600}.skip:focus{left:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(243,246,251,.96);border-bottom:1px solid var(--grid2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logoMark{display:grid;place-items:center;width:36px;height:36px;background:var(--navy);color:var(--amber);border-radius:9px;font-family:'JetBrains Mono';font-size:.72rem;transform:rotate(-4deg);transition:transform .3s}
+.logo:hover .logoMark{transform:rotate(4deg) scale(1.06)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{font-size:.83rem;font-weight:600;color:var(--ink2);text-decoration:none;padding:.4rem .7rem;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover{background:var(--blue-s);color:var(--blue)}.links a.on{background:var(--navy);color:#fff}
+.links a.homeLink{background:var(--amber);color:var(--navy);font-weight:700}.links a.homeLink:hover{background:#ffc94d;color:var(--navy)}
+#navProg{position:absolute;bottom:-1px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .1s linear}
+.hero{position:relative;background:var(--navy);color:#eaf1ff;padding:150px 0 90px;overflow:hidden;background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);background-size:30px 30px}
+.hero::after{content:"μ·N";position:absolute;right:-20px;top:-50px;font-family:'Bricolage Grotesque';font-weight:800;font-size:min(30vw,300px);color:transparent;-webkit-text-stroke:2px rgba(255,181,36,.13);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mask{display:block;overflow:hidden}.mask>span{display:block;transform:translateY(112%);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{max-width:54ch;color:#b9c9e6;font-size:1.05rem;margin-bottom:26px}
+.board{position:relative;background:var(--navy2);border:1px solid rgba(140,180,255,.2);border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.board-tag{position:absolute;top:-13px;left:22px;background:var(--amber);color:var(--navy);font-family:'JetBrains Mono';font-weight:700;font-size:.8rem;border-radius:8px;padding:.25rem .7rem;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#heroCanvas{width:100%;display:block;border-radius:10px}
+.hvals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.hvals span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;border-radius:8px;padding:.22rem .55rem;background:rgba(255,255,255,.08)}
+.scrollcue{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#9db4dd;font-size:.85rem;text-decoration:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mq{background:var(--amber);color:var(--navy);overflow:hidden;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.mq-track{display:flex;gap:3rem;width:max-content;padding:.6rem 0;animation:mq 30s linear infinite;font-family:'JetBrains Mono';font-weight:700;font-size:.9rem;white-space:nowrap}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:14px}
+.snum{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(3.6rem,8vw,6rem);line-height:.9;color:transparent;-webkit-text-stroke:2.2px rgba(21,36,64,.3);user-select:none}
+.skick{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.shead h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800}
+.sintro{max-width:70ch;color:var(--ink2);margin-bottom:34px}
+.panel{background:var(--paper2);border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+h3.blk{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+h3.blk::before{content:"";width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg);flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .8rem;font-family:'Bricolage Grotesque';font-size:.85rem}
+.tbl td{padding:.5rem .8rem;border-bottom:1px solid var(--grid)}
+.tbl tr:hover td{background:var(--blue-s)}
+.note{border-left:6px solid var(--amber);background:var(--amber-s);border-radius:0 12px 12px 0;padding:14px 18px;font-size:.95rem}
+.note.red{border-color:var(--red);background:var(--red-s)}.note.green{border-color:var(--green);background:var(--green-s)}
+.note b.t{display:block;font-family:'Bricolage Grotesque';margin-bottom:2px}
+.desafio{border:2px dashed var(--blue);background:var(--blue-s);border-radius:12px;padding:0;margin-top:18px;overflow:hidden}
+.desafio summary{cursor:pointer;padding:12px 18px;font-family:'Bricolage Grotesque';font-weight:700;color:var(--blue);list-style:none;display:flex;align-items:center;gap:8px}
+.desafio summary::-webkit-details-marker{display:none}.desafio summary::after{content:"+";margin-left:auto;font-size:1.3rem;transition:transform .3s}
+.desafio[open] summary::after{transform:rotate(45deg)}
+.desafio .dbody{padding:0 18px 16px;font-size:.94rem}
+.desafio .dsol{margin-top:10px;background:#fff;border-left:5px solid var(--green);border-radius:0 10px 10px 0;padding:10px 14px}
+.qcard{position:relative;background:#fffdf4;border:1px solid #ead9b0;padding:26px 26px 20px;box-shadow:var(--sh);transform:rotate(-1.6deg);max-width:520px;transition:transform .35s}
+.qcard:hover{transform:rotate(0) scale(1.02)}
+.qcard::before{content:"";position:absolute;top:-13px;left:50%;width:98px;height:26px;background:rgba(255,181,36,.55);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
+.qcard p{font-style:italic;font-size:1.05rem;color:#4b4326}
+.qcard cite{display:block;margin-top:10px;font-style:normal;font-family:'Bricolage Grotesque';font-weight:700;font-size:.85rem;color:var(--red)}
+.sticky2{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}.sticky2 .stick{position:sticky;top:92px}
+.obj{display:flex;gap:14px;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:5px solid var(--blue);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.obj:hover{transform:translateX(6px);box-shadow:var(--sh);border-left-color:var(--red)}
+.obj .n{font-family:'JetBrains Mono';font-weight:700;color:var(--blue);flex:none}
+.obj .tags{margin-top:4px;display:flex;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st}
+.step{position:relative;padding:22px 22px 22px 66px;counter-increment:st;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:0}
+.step:first-child{border-left:1px solid rgba(21,36,64,.1);border-radius:14px 0 0 14px}.step:last-child{border-radius:0 14px 14px 0}
+.step::before{content:"0" counter(st);position:absolute;left:18px;top:20px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;color:var(--red)}
+.step h4{font-family:'Bricolage Grotesque';font-size:1rem;margin-bottom:4px}.step p{font-size:.86rem;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--red));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid var(--ink)}
+input:focus{outline:3px solid var(--blue-s);border-color:var(--blue)}
+.ctl{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ctl label{font-weight:600;font-size:.9rem;min-width:130px}
+.ctl output{font-family:'JetBrains Mono';font-weight:700;color:var(--red);min-width:80px;text-align:right}
+#atCanvas,#qdCanvas{width:100%;display:block;border-radius:10px;border:1px solid var(--grid2);background:#fff}
+.idEq{background:#f2f6fc;border:1.5px solid var(--grid2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.idEq .lb{font-size:.75rem;font-weight:700;color:var(--ink2);display:block;margin-bottom:2px}
+.idEq b{font-family:'JetBrains Mono';font-size:1.25rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1.5px solid var(--grid2);background:#fff;border-radius:99px;padding:.4rem .95rem;font:600 .85rem 'JetBrains Mono',monospace;cursor:pointer;transition:all .2s}
+.pill:hover{border-color:var(--blue)}.pill.on{background:var(--navy);color:var(--amber);border-color:var(--navy)}
+.brow{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:.82rem;font-weight:700;color:var(--ink2)}
+.brow .trackbar{flex:1;height:16px;background:#e3eaf4;border-radius:99px;overflow:hidden}
+.brow .trackbar i{display:block;height:100%;border-radius:99px;transition:width .3s}
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s ease}
+.qcard2{background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.qopt{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid var(--grid2);border-radius:12px;padding:.8rem 1.1rem;margin-bottom:10px;font:600 .98rem 'Instrument Sans',sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
+.qopt:hover{border-color:var(--blue);transform:translateX(4px)}
+.qopt.ok{background:var(--green-s);border-color:var(--green);color:var(--green)}
+.qopt.bad{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.qexp{display:none;background:var(--blue-s);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:.93rem}
+.qexp.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.fichas{columns:3;column-gap:22px}
+.ficha{position:relative;break-inside:avoid;background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:8px;padding:26px 20px 18px;margin-bottom:22px;box-shadow:var(--sh);transform:rotate(-.7deg)}
+.ficha:nth-child(even){transform:rotate(.8deg)}
+.ficha::before{content:"";position:absolute;top:-11px;left:24px;width:74px;height:22px;background:rgba(43,98,234,.25);transform:rotate(-3deg);border-radius:2px}
+.ficha h4{font-family:'Bricolage Grotesque';font-size:1.02rem;margin-bottom:10px;color:var(--red)}
+.ficha ul{list-style:none;font-size:.88rem}
+.ficha li{padding:.32rem 0;border-bottom:1px dashed var(--grid)}.ficha li:last-child{border:0}
+.bncc{background:#fff;border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:24px;transition:transform .3s,box-shadow .3s}
+.bncc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(21,36,64,.18)}
+.bncc .code{font-family:'JetBrains Mono';font-weight:700;background:var(--navy);color:var(--amber);border-radius:8px;padding:.3rem .7rem;display:inline-block;margin-bottom:10px;font-size:.85rem}
+.bncc p{font-size:.9rem;color:var(--ink2)}
+.bncc .in{margin-top:10px;font-size:.84rem;background:var(--green-s);border-radius:8px;padding:.5rem .7rem;color:var(--green);font-weight:600}
+footer{background:var(--navy);color:#b9c9e6;padding:70px 0 40px;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+footer .qcard{margin:0 auto 34px;max-width:560px}
+.fgrid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:28px;font-size:.86rem}
+.fgrid b{color:#fff}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:70;background:var(--navy);color:var(--amber);border:0;border-radius:12px;width:48px;height:48px;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s}
+#toTop.show{opacity:1;pointer-events:auto}#toTop:hover{transform:translateY(-4px)}
+.darksec{background:var(--navy);color:#dfe9fb;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.darksec .snum{-webkit-text-stroke-color:rgba(255,181,36,.4)}.darksec .sintro{color:#a9bde0}
+@media(max-width:960px){
+ .hero-grid,.grid2,.grid3,.sticky2{grid-template-columns:1fr}.sticky2 .stick{position:static}
+ .steps{grid-template-columns:1fr 1fr}.step{border-left:1px solid rgba(21,36,64,.1);border-top:0}
+ .fichas{columns:2}.hero{padding-top:120px}}
+@media(max-width:600px){.steps,.fichas{grid-template-columns:1fr;columns:1}.shead{flex-direction:column;align-items:flex-start;gap:6px}section{padding:64px 0}.ctl label{min-width:100px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}.mask>span{transform:none}.mq-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}}
+@media print{nav,.mq,#toTop,.scrollcue,.btn,.pills,button,.skip{display:none!important}body{background:#fff}section{padding:22px 0}.panel,.ficha,.bncc,.note,.qcard2{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.reveal{opacity:1!important;transform:none!important}.hero{padding:30px 0;background:#0e1c33;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#objetivos">Pular para o conteúdo</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo"><span class="logoMark">μ·N</span><span>Colégio Nova Era <small style="font-weight:500;color:var(--ink2)">· Física II</small></span></a>
+    <div class="links">
+      <a class="homeLink" href="index.html" title="Voltar à Central da Física">← Central</a>
+      <a href="#objetivos">Objetivos</a><a href="#s101">10.1</a><a href="#s102">10.2</a><a href="#exercicios">Exercícios</a><a href="#resumo">Resumo</a><a href="#bncc">BNCC</a>
+    </div>
+  </div>
+  <div id="navProg"></div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="chip dark">Colégio Nova Era</span><span class="chip dark">Sistema Farias Brito</span>
+        <span class="chip dark">Física II · 3º Bimestre</span><span class="chip dark">Capítulo 10</span>
+      </div>
+      <h1>
+        <span class="mask"><span style="--d:.05s">Empurrar, deslizar,</span></span>
+        <span class="mask"><span style="--d:.18s">cair com limite:</span></span>
+        <span class="mask"><span style="--d:.31s"><em>Forças de Atrito</em></span></span>
+      </h1>
+      <p class="lead">Por que é mais difícil <b>começar</b> a empurrar um móvel do que mantê-lo deslizando? Por que o paraquedista <b>para de acelerar</b>? O atrito responde — vilão do desgaste, herói dos nossos passos. Teste tudo nos dois simuladores.</p>
+      <div class="note green" style="background:rgba(255,255,255,.08);border-color:var(--amber);color:#ffe3a1"><b class="t" style="color:#fff">🧭 Temas do capítulo</b>10.1 Força de atrito de escorregamento · 10.2 Força de resistência do ar</div>
+      <br><a class="scrollcue" href="#s101">Começar pelo tema 10.1 &nbsp;⌄</a>
+    </div>
+    <div class="board reveal">
+      <span class="board-tag">forças no contato</span>
+      <canvas id="heroCanvas" height="400" role="img" aria-label="Bloco sobre uma superfície com as forças aplicadas, atrito, normal e peso"></canvas>
+      <div class="hvals">
+        <span style="color:#ffd27a">f_e ≤ μe·N</span><span style="color:#ff9b7d">f_d = μd·N</span>
+        <span style="color:#7fdcb8">μe &gt; μd</span><span style="color:#9db4ff">v_lim = √(m·g/k)</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mqTrack">
+  <span>f_d = μd·N</span><span>◆</span><span>0 ≤ f_e ≤ μe·N</span><span>◆</span><span>μe &gt; μd</span><span>◆</span><span>atrito independe da área aparente</span><span>◆</span><span>v_lim = √(m·g/k)</span><span>◆</span><span>F_res ≈ k·v²</span><span>◆</span><span>na velocidade limite, F_res = P</span><span>◆</span><span>atrito: vilão e herói</span><span>◆</span>
+</div></div>
+
+<main>
+
+<section id="roteiro" style="padding:60px 0">
+  <div class="wrap">
+    <p class="skick reveal">Como estudar este capítulo</p>
+    <div class="steps reveal" data-d="1">
+      <div class="step"><h4>Sinta o fenômeno</h4><p>Arraste um objeto real pela mesa e observe o “tranco” inicial.</p></div>
+      <div class="step"><h4>Opere os simuladores</h4><p>Atrito estático × dinâmico e queda com resistência do ar.</p></div>
+      <div class="step"><h4>Compare os limites</h4><p>f_e,máx vs. f_d; velocidade antes e depois da limite.</p></div>
+      <div class="step"><h4>Teste-se no quiz</h4><p>10 questões comentadas fecham o percurso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="objetivos">
+  <div class="wrap sticky2">
+    <div class="stick">
+      <div class="shead"><span class="snum">🎯</span></div>
+      <p class="skick">Antes de deslizar</p>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px">Mapa de objetivos<br>do Capítulo 10</h2>
+      <p class="sintro" style="margin-bottom:24px">Sete habilidades que você vai dominar. Use o mapa como <b>bússola de estudo</b>: cada uma indica o tema onde será desenvolvida.</p>
+      <div class="qcard reveal">
+        <p>“A experiência não se engana jamais; o que se engana são os vossos juízos.”</p>
+        <cite>— Leonardo da Vinci (que já estudava atrito no séc. XV)</cite>
+      </div>
+    </div>
+    <div id="objList"></div>
+  </div>
+</section>
+
+<!-- ================= 10.1 ================= -->
+<section id="s101">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">10.1</span><div><p class="skick">A força do contato</p><h2>Força de atrito de <span class="hl">escorregamento</span></h2></div></header>
+    <p class="sintro reveal">Microscopicamente, até a superfície mais lisa é uma cordilheira. Quando dois corpos se tocam, as irregularidades se engancham e as moléculas se atraem — nasce daí a força de atrito, <b>sempre paralela às superfícies</b> e <b>contra o deslizamento</b> (ou sua tendência).</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Estático × dinâmico</h3>
+        <table class="tbl"><thead><tr><th>Regime</th><th>Intensidade</th><th>Comportamento</th></tr></thead><tbody>
+          <tr><td><span class="bdg b-amber">Estático</span> (não desliza)</td><td class="mth">0 ≤ f_e ≤ μe·N</td><td>se ajusta: f_e = F aplicada, até o limite</td></tr>
+          <tr><td><span class="bdg b-red">Dinâmico</span> (desliza)</td><td class="mth">f_d = μd·N</td><td>constante durante o deslizamento</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Por que o “tranco” inicial?</b>Em geral <span class="mth">μe &gt; μd</span>: a força máxima para <b>iniciar</b> o movimento supera a força para <b>mantê-lo</b>. As micro-soldas entre as superfícies têm tempo de se formar em repouso — depois de quebradas, é mais fácil seguir.</div>
+        <div class="note red" style="margin-top:12px"><b class="t">⚠️ Resultado contra-intuitivo</b>A força de atrito de escorregamento <b>não depende da área aparente</b> de contato — só do coeficiente μ e da força normal N. Um tijolo deitado e um tijolo em pé sofrem o MESMO atrito ao deslizar!</div>
+        <h3 class="blk" style="margin-top:16px">Vilão e herói</h3>
+        <p style="font-size:.93rem"><b>Vilão:</b> desgasta peças, aquece máquinas, rouba energia. <b>Herói:</b> sem ele não caminhamos, carros não saem do lugar, freios não param, lápis não escreve. O segredo da engenharia é <b>escolher onde querer cada um</b>.</p>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: o guarda-roupa</summary>
+          <div class="dbody">
+            <p>Um guarda-roupa de <span class="mth">40 kg</span> está num piso com <span class="mth">μe = 0,5</span> e <span class="mth">μd = 0,3</span> (g = 10 m/s²). Qual a força mínima para <b>iniciar</b> o movimento? E para <b>mantê-lo</b> em velocidade constante?</p>
+            <div class="dsol"><b>Resolução:</b> N = m·g = 400 N. Para iniciar: <span class="mth">F ≥ f_e,máx = μe·N = 0,5·400 = 200 N</span>. Para manter MRU: <span class="mth">F = f_d = μd·N = 0,3·400 = 120 N</span>. A diferença é o famoso tranco!</div>
+          </div>
+        </details>
+      </div>
+      <!-- BANCADA DE ATRITO -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🧱 Simulador: bancada de atrito</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste os coeficientes, a massa e a força aplicada — o simulador diagnostica se o corpo fica parado ou desliza, e calcula tudo (g = 10 m/s²).</p>
+        <div class="ctl"><label for="atMe">μe — estático</label><input type="range" id="atMe" min="0.1" max="1" step="0.05" value="0.5" aria-label="Coeficiente de atrito estático"><output id="atMeO">0,50</output></div>
+        <div class="ctl"><label for="atMd">μd — dinâmico</label><input type="range" id="atMd" min="0.05" max="0.95" step="0.05" value="0.3" aria-label="Coeficiente de atrito dinâmico"><output id="atMdO">0,30</output></div>
+        <div class="ctl"><label for="atM">massa m (kg)</label><input type="range" id="atM" min="1" max="50" step="1" value="10" aria-label="Massa em quilogramas"><output id="atMO">10</output></div>
+        <div class="ctl"><label for="atF">força F aplicada (N)</label><input type="range" id="atF" min="0" max="500" step="5" value="30" aria-label="Força aplicada em newtons"><output id="atFO">30</output></div>
+        <canvas id="atCanvas" height="230" role="img" aria-label="Bloco com vetores de força aplicada, atrito, normal e peso"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">f_e,máx = μe·N</span><b id="atFe" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">f_d = μd·N</span><b id="atFd" aria-live="polite">—</b></div>
+        </div>
+        <div class="brow"><span>f_e,máx</span><div class="trackbar"><i id="atBarE" style="background:var(--amber);width:100%"></i></div></div>
+        <div class="brow"><span>f_d</span><div class="trackbar"><i id="atBarD" style="background:var(--red);width:60%"></i></div></div>
+        <div class="note green" id="atMsg" aria-live="polite" style="margin-top:12px"><b class="t" id="atState">—</b><span id="atExp"></span></div>
+        <div class="note red" id="atWarn" style="display:none;margin-top:12px"><b class="t">⚠️ Atenção física</b>Você ajustou μd ≥ μe. Na natureza, o coeficiente dinâmico costuma ser MENOR que o estático.</div>
+      </div>
+    </div>
+
+    <div class="note reveal" style="margin-top:26px"><b class="t">🔗 Conexão com o tema 10.2</b>Em baixas velocidades, o atrito de escorregamento é praticamente <b>independente da velocidade</b>. Já em fluidos — ar e água — a resistência <b>cresce com a velocidade</b>: é lá que nasce a velocidade limite.</div>
+  </div>
+</section>
+
+<!-- ================= 10.2 ================= -->
+<section id="s102">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">10.2</span><div><p class="skick">O ar também empurra</p><h2>Força de <span class="hl">resistência do ar</span></h2></div></header>
+    <p class="sintro reveal">Todo corpo que se move na atmosfera precisa empurrar moléculas de ar para o lado — e recebe de volta uma força contrária ao movimento. Em velocidades altas, ela cresce com o <b>quadrado</b> da velocidade: <span class="mth">F_res ≈ k·v²</span>.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Do que depende a resistência?</h3>
+        <table class="tbl"><thead><tr><th>Fator</th><th>Efeito em F_res</th></tr></thead><tbody>
+          <tr><td>Velocidade v</td><td>cresce com v² (altas velocidades)</td></tr>
+          <tr><td>Área frontal A</td><td>maior área ⟹ maior resistência</td></tr>
+          <tr><td>Forma (aerodinâmica)</td><td>formas “lisas” reduzem o k</td></tr>
+          <tr><td>Densidade do ar</td><td>ar mais denso ⟹ maior resistência</td></tr>
+        </tbody></table>
+        <h3 class="blk" style="margin-top:16px">🪂 A velocidade limite</h3>
+        <p style="font-size:.93rem;margin-bottom:10px">Ao cair, o corpo acelera e v cresce — e com ela, <span class="mth">F_res</span>. Chega o instante em que <span class="mth">F_res = P</span>: a resultante zera, a aceleração acaba e o corpo segue em <b>MRU</b>. Essa velocidade máxima é a <b>velocidade limite</b>:</p>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">v_lim = √(m·g/k)</span></div>
+        <p style="font-size:.92rem;color:var(--ink2)">Paraquedas abertos multiplicam a área frontal ⟹ k dispara ⟹ v_lim despenca de ~50 m/s para ~10 m/s: a diferença entre a vida e o chão.</p>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: a abertura do paraquedas</summary>
+          <div class="dbody">
+            <p>Um paraquedista de <span class="mth">80 kg</span> (g = 10 m/s²) cai com o paraquedas fechado (<span class="mth">k = 0,32</span>). Qual sua velocidade limite? Ao abrir o paraquedas, k passa a <span class="mth">8</span>: qual a nova velocidade limite e o que acontece com o movimento no instante da abertura?</p>
+            <div class="dsol"><b>Resolução:</b> fechado: <span class="mth">v_lim = √(800/0,32) = √2500 = 50 m/s</span>. Aberto: <span class="mth">v_lim = √(800/8) = 10 m/s</span>. No instante da abertura o paraquedista está a ~50 m/s, acima da nova limite ⟹ F_res &gt; P ⟹ ele <b>desacelera</b> até os novos 10 m/s (nunca “é puxado para cima”!).</div>
+          </div>
+        </details>
+      </div>
+      <!-- QUEDA COM RESISTÊNCIA -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🪂 Simulador: queda com resistência do ar</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Escolha massa e constante de resistência e solte o corpo: ele acelera no início e depois se aproxima suavemente da velocidade limite.</p>
+        <div class="ctl"><label for="qdM">massa m (kg)</label><input type="range" id="qdM" min="0.5" max="120" step="0.5" value="80" aria-label="Massa em quilogramas"><output id="qdMO">80</output></div>
+        <div class="ctl"><label for="qdK">constante k</label><input type="range" id="qdK" min="0.05" max="10" step="0.05" value="0.3" aria-label="Constante de resistência do ar"><output id="qdKO">0,30</output></div>
+        <div class="pills" id="qdPresets">
+          <button class="pill" data-m="80" data-k="0.32">Paraquedista fechado</button>
+          <button class="pill" data-m="80" data-k="8">Paraquedas aberto</button>
+          <button class="pill" data-m="0.5" data-k="0.5">Balão de festa</button>
+        </div>
+        <canvas id="qdCanvas" height="240" role="img" aria-label="Corpo em queda acelerando até a velocidade limite"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">velocidade atual v</span><b id="qdV" aria-live="polite">0 m/s</b></div>
+          <div class="idEq"><span class="lb">velocidade limite</span><b id="qdVl" style="color:var(--green)" aria-live="polite">—</b></div>
+        </div>
+        <div class="brow" style="margin-top:6px"><span>v / v_lim</span><div class="trackbar"><i id="qdBar" style="background:linear-gradient(90deg,var(--blue),var(--green));width:0%"></i></div></div>
+        <div class="note" style="margin-top:12px"><b class="t">👁️ Observe</b>No começo, v é pequena ⟹ F_res ≈ 0 ⟹ o corpo cai quase em queda livre. Conforme v cresce, F_res cresce até igualar o peso — e a velocidade <b>estaciona</b> na limite.</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel reveal">
+        <h3 class="blk">🌧️ A gota que não mata</h3>
+        <p style="font-size:.93rem">Uma gota de chuva caindo de 2 km <b>sem</b> resistência do ar chegaria ao solo a mais de <span class="mth">700 km/h</span> — um tiro de fuzil! Graças a F_res, ela atinge a velocidade limite em poucos metros e chega mansa, a ~<span class="mth">30 km/h</span>. A atmosfera é nosso escudo diário.</p>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🐱 E os gatos?</h3>
+        <p style="font-size:.93rem">Gatos atingem a velocidade limite (~100 km/h) após poucos andares — e a partir daí relaxam, espalham o corpo e aumentam a área, como mini-paraquedas. Por isso quedas de andares intermediários costumam ser mais perigosas que de alturas maiores: eles ainda estão <b>acelerando</b> e tensos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="exercicios" class="darksec">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">🏆</span><div><p class="skick" style="color:var(--amber)">Hora de brilhar</p><h2 style="color:#fff">Sala de exercícios</h2></div></header>
+    <p class="sintro reveal">10 questões comentadas cobrindo todos os objetivos do capítulo. Responda, leia cada comentário e tente o gabarito perfeito!</p>
+    <div class="quiz reveal" data-d="1">
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qcard2" id="qCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section id="resumo">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">✂️</span><div><p class="skick">Para colar no caderno</p><h2>Fichas de resumo do capítulo</h2></div></header>
+    <p class="sintro reveal">Dica: esta seção fica ótima <b>impressa</b> (Ctrl+P) para montar o caderno de revisão.</p>
+    <div class="fichas reveal" data-d="1">
+      <div class="ficha"><h4>1 · Atrito estático</h4><ul style="font-size:.85rem">
+        <li class="mth">0 ≤ f_e ≤ μe·N</li><li>Se ajusta: f_e = F aplicada</li><li>Limite: f_e,máx = μe·N</li><li>Impede o início do deslizamento</li></ul></div>
+      <div class="ficha"><h4>2 · Atrito dinâmico</h4><ul style="font-size:.85rem">
+        <li class="mth">f_d = μd·N (constante)</li><li class="mth">μd &lt; μe: tranco inicial</li><li>NÃO depende da área aparente</li><li>Opõe-se ao deslizamento relativo</li></ul></div>
+      <div class="ficha"><h4>3 · Resistência do ar</h4><ul style="font-size:.85rem">
+        <li class="mth">F_res ≈ k·v² (veloc. altas)</li><li>Depende: forma, área, v, densidade</li><li>Paraquedas: ↑área → ↑k → ↓v_lim</li><li>Sem ar: chuva seria mortal</li></ul></div>
+      <div class="ficha"><h4>4 · Velocidade limite</h4><ul style="font-size:.85rem">
+        <li class="mth">F_res = P → resultante 0</li><li>Movimento vira MRU</li><li class="mth">v_lim = √(m·g/k)</li><li>Atrito: vilão do desgaste, herói do passo</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BNCC ================= -->
+<section id="bncc" style="padding-top:30px">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">📜</span><div><p class="skick">Alinhamento oficial</p><h2>Habilidades BNCC mobilizadas</h2></div></header>
+    <p class="sintro reveal">Habilidades da Base Nacional Comum Curricular trabalhadas neste capítulo (descrições sintetizadas para fins didáticos — consulte o texto oficial da BNCC).</p>
+    <div class="grid3">
+      <div class="bncc reveal"><span class="code">EM13CNT204</span><span class="bdg b-blue">Interações e modelos</span>
+        <p>Explicar e prever movimentos de objetos identificando e analisando as forças envolvidas — como atrito e resistência do ar — com base em modelos físicos.</p>
+        <div class="in">Neste capítulo: temas 10.1 e 10.2 — regimes de atrito e queda com velocidade limite.</div></div>
+      <div class="bncc reveal" data-d="1"><span class="code">EM13CNT306</span><span class="bdg b-green">Fatores e evidências</span>
+        <p>Discutir e avaliar fatores que afetam fenômenos do cotidiano — velocidade, área de contato, forma, coeficientes — posicionando-se com base em evidências científicas.</p>
+        <div class="in">Neste capítulo: independência da área aparente, μe × μd e fatores da resistência do ar.</div></div>
+      <div class="bncc reveal" data-d="2"><span class="code">EM13CNT308</span><span class="bdg b-red">Linguagem e argumentação</span>
+        <p>Analisar e discutir situações-problema envolvendo fenômenos mecânicos, utilizando linguagem científica adequada e argumentação consistente.</p>
+        <div class="in">Neste capítulo: problemas quantitativos de atrito e a física do paraquedas.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="qcard reveal"><p>“Eppur si muove — e, no entanto, ela se move.”</p><cite>— frase atribuída a Galileu Galilei</cite></div>
+    <div class="fgrid">
+      <div><b>Prof. Anderson Daniel</b> · Física<br>Capítulo 10 — Forças de Atrito · 3º Bimestre</div>
+      <div style="text-align:center"><b>Colégio Nova Era</b><br>Sistema Farias Brito de Ensino</div>
+      <div style="text-align:right">Física II · 1ª série · Ensino Médio<br><a href="index.html" style="color:var(--amber)">← Central da Física</a> · <a href="#topo" style="color:var(--amber)">Voltar ao topo ↑</a></div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;margin-top:26px;color:#7d90b5">Material pedagógico interativo · Deslize, freie, caia devagar — o atrito cuida do resto. 🪂</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fnum=(x,d=2)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+
+const navProg=$('#navProg');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  navProg.style.width=(p*100)+'%';
+  $('#toTop').classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){$$('.links a:not(.homeLink)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-40% 0px -50% 0px'});
+['objetivos','s101','s102','exercicios','resumo','bncc'].forEach(id=>{const s=document.getElementById(id);if(s)secIO.observe(s)});
+$('#mqTrack').innerHTML+=$('#mqTrack').innerHTML;
+
+function arrow(ctx,x1,y1,x2,y2,color,w=4){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-13*Math.cos(a-0.4),y2-13*Math.sin(a-0.4));
+  ctx.lineTo(x2-13*Math.cos(a+0.4),y2-13*Math.sin(a+0.4));ctx.fill();
+}
+
+/* ================= HERO: BLOCO COM FORÇAS ================= */
+(function(){
+  const cv=$('#heroCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,t=0;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-28;H=Math.min(400,Math.max(300,W*.8));
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const gy=H*0.72,bx=W/2,bw=104,bh=76,by=gy-bh;
+    ctx.strokeStyle='rgba(200,220,255,.75)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(W*0.08,gy);ctx.lineTo(W*0.92,gy);ctx.stroke();
+    ctx.lineWidth=1;
+    for(let x=W*0.08;x<W*0.92;x+=15){ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+9,gy+11);ctx.stroke();}
+    ctx.fillStyle='#cfe0ff';ctx.fillRect(bx-bw/2,by,bw,bh);
+    ctx.strokeStyle='#cfe0ff';ctx.strokeRect(bx-bw/2,by,bw,bh);
+    const pu=RM?1:1+0.08*Math.sin(t*2);
+    const L=64*pu;
+    arrow(ctx,bx+bw/2,by+bh/2,bx+bw/2+L,by+bh/2,'#ffb524');
+    arrow(ctx,bx-bw/2,by+bh/2,bx-bw/2-L*0.72,by+bh/2,'#ff7a59');
+    arrow(ctx,bx,by,bx,by-L,'#7fdcb8');
+    arrow(ctx,bx,gy,bx,gy+L,'#9db4ff');
+    ctx.font='700 13px JetBrains Mono';
+    ctx.fillStyle='#ffd27a';ctx.fillText('F',bx+bw/2+L-6,by+bh/2-12);
+    ctx.fillStyle='#ff9b7d';ctx.fillText('f_at',bx-bw/2-L*0.72,by+bh/2-12);
+    ctx.fillStyle='#7fdcb8';ctx.fillText('N',bx+10,by-L+10);
+    ctx.fillStyle='#9db4ff';ctx.fillText('P',bx+10,gy+L-4);
+    if(!RM){
+      ctx.strokeStyle='rgba(255,181,36,.6)';ctx.lineWidth=2;
+      for(let i=0;i<3;i++){
+        const off=14+i*12+((t*22)%12);
+        ctx.beginPath();ctx.moveTo(bx-bw/2-off,by+22+i*16);ctx.lineTo(bx-bw/2-off-14,by+22+i*16);ctx.stroke();
+      }
+    }
+    ctx.fillStyle='rgba(200,220,255,.7)';ctx.font='600 11px JetBrains Mono';
+    ctx.fillText('contato ⟹ atrito',W*0.09,gy+30);
+  }
+  size();addEventListener('resize',()=>{size();draw()});
+  if(RM)draw();
+  else{(function anim(){t+=0.03;draw();requestAnimationFrame(anim)})()}
+})();
+
+/* ================= OBJETIVOS ================= */
+(function(){
+  const O=[["Analisar as forças de atrito que atuam sobre corpos em contato","10.1"],["Discutir a dependência do atrito em relação à velocidade e à área de contato","10.1"],["Diferenciar atrito dinâmico de atrito estático e seus coeficientes","10.1"],["Comparar as intensidades do atrito dinâmico e do estático máximo","10.1"],["Discutir a atuação da resistência do ar nos movimentos","10.2"],["Analisar os fatores que afetam a resistência do ar","10.2"],["Definir a velocidade limite de um corpo em queda","10.2"]];
+  $('#objList').innerHTML=O.map((o,i)=>`<div class="obj reveal" data-d="${i%3}"><span class="n">${String(i+1).padStart(2,'0')}</span><div>${o[0]}<div class="tags"><span class="bdg b-blue">tema ${o[1]}</span></div></div></div>`).join('');
+  $$('#objList .reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+})();
+
+/* ================= BANCADA DE ATRITO ================= */
+(function(){
+  const cv=$('#atCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=230;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function up(){
+    const muE=+$('#atMe').value,muD=+$('#atMd').value,m=+$('#atM').value,F=+$('#atF').value;
+    $('#atMeO').textContent=fnum(muE,2);$('#atMdO').textContent=fnum(muD,2);
+    $('#atMO').textContent=m;$('#atFO').textContent=F;
+    const g=10,N=m*g,feMax=muE*N,fd=muD*N;
+    const sliding=F>feMax;
+    const f=sliding?fd:F;
+    $('#atFe').textContent=fnum(feMax,0)+' N';
+    $('#atFd').textContent=fnum(fd,0)+' N';
+    const mx=Math.max(feMax,fd,1);
+    $('#atBarE').style.width=(feMax/mx*100)+'%';
+    $('#atBarD').style.width=(fd/mx*100)+'%';
+    $('#atWarn').style.display=muD>=muE?'block':'none';
+    if(!sliding){
+      $('#atState').textContent='🧱 Corpo PARADO — atrito estático';
+      $('#atExp').innerHTML=`O atrito se ajusta à força aplicada: <span class="mth">f_e = F = ${fnum(F,0)} N</span>. Limite disponível: <span class="mth">f_e,máx = ${fnum(feMax,0)} N</span>.${F===0?'':' Falta pouco para o tranco!'}`;
+    }else{
+      const R=F-fd,a=R/m;
+      $('#atState').textContent='🏃 Corpo DESLIZANDO — atrito dinâmico';
+      $('#atExp').innerHTML=`Atrito constante: <span class="mth">f_d = ${fnum(fd,0)} N</span>. Resultante: <span class="mth">${fnum(F,0)} − ${fnum(fd,0)} = ${fnum(R,0)} N</span> ⟹ aceleração <span class="mth">a = ${fnum(a,2)} m/s²</span>.`;
+    }
+    /* desenho */
+    ctx.clearRect(0,0,W,H);
+    const gy=H*0.74,bx=W/2,bw=104,bh=70,by=gy-bh;
+    ctx.strokeStyle='#152440';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(W*0.06,gy);ctx.lineTo(W*0.94,gy);ctx.stroke();
+    ctx.lineWidth=1;
+    for(let x=W*0.06;x<W*0.94;x+=13){ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+8,gy+10);ctx.stroke();}
+    ctx.fillStyle='#e4ecff';ctx.strokeStyle='#2b62ea';ctx.lineWidth=2;
+    ctx.fillRect(bx-bw/2,by,bw,bh);ctx.strokeRect(bx-bw/2,by,bw,bh);
+    const lF=Math.min(120,12+F*0.22),lf=Math.min(120,12+f*0.22),lN=Math.min(84,10+N*0.13);
+    arrow(ctx,bx+bw/2,by+bh/2,bx+bw/2+lF,by+bh/2,'#ffb524');
+    if(f>0)arrow(ctx,bx-bw/2,by+bh/2,bx-bw/2-lf,by+bh/2,'#e8491f');
+    arrow(ctx,bx,by,bx,by-lN,'#0f9d6b');
+    arrow(ctx,bx,gy,bx,gy+lN,'#2b62ea');
+    ctx.font='700 12px JetBrains Mono';
+    ctx.fillStyle='#b57e00';ctx.fillText('F = '+fnum(F,0)+' N',bx+bw/2+lF-40,by+bh/2-10);
+    ctx.fillStyle='#e8491f';ctx.fillText('f = '+fnum(f,0)+' N',bx-bw/2-lf,by+bh/2-10);
+    ctx.fillStyle='#0f9d6b';ctx.fillText('N',bx+10,by-lN+12);
+    ctx.fillStyle='#2b62ea';ctx.fillText('P',bx+10,gy+lN-4);
+    if(sliding){
+      ctx.strokeStyle='rgba(232,73,31,.5)';ctx.lineWidth=2;
+      for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(bx-bw/2-12-i*11,by+18+i*16);ctx.lineTo(bx-bw/2-26-i*11,by+18+i*16);ctx.stroke();}
+    }
+  }
+  ['atMe','atMd','atM','atF'].forEach(id=>$('#'+id).addEventListener('input',up));
+  addEventListener('resize',()=>{size();up()});
+  size();up();
+})();
+
+/* ================= QUEDA COM RESISTÊNCIA ================= */
+(function(){
+  const cv=$('#qdCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,y=34,v=0;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=240;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  const lim=()=>{const m=+$('#qdM').value,k=+$('#qdK').value;return Math.sqrt(m*10/k)};
+  function labels(){
+    $('#qdMO').textContent=$('#qdM').value;$('#qdKO').textContent=fnum(+$('#qdK').value,2);
+    $('#qdVl').textContent=fnum(lim(),1)+' m/s';
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const x=W*0.42;
+    ctx.strokeStyle='#c9d8ec';ctx.setLineDash([5,6]);ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(x-70,30);ctx.lineTo(x+70,30);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#42536e';ctx.font='600 11px JetBrains Mono';
+    ctx.fillText('largada (v = 0)',x+80,34);
+    ctx.strokeStyle='#152440';ctx.lineWidth=2.5;
+    ctx.beginPath();ctx.moveTo(W*0.06,H-22);ctx.lineTo(W*0.94,H-22);ctx.stroke();
+    ctx.lineWidth=1;
+    for(let xx=W*0.06;xx<W*0.94;xx+=13){ctx.beginPath();ctx.moveTo(xx,H-22);ctx.lineTo(xx+8,H-12);ctx.stroke();}
+    ctx.fillStyle='#ffb524';ctx.strokeStyle='#b57e00';ctx.lineWidth=2;
+    ctx.beginPath();ctx.arc(x,y,10,0,7);ctx.fill();ctx.stroke();
+    if(v>1)arrow(ctx,x,y+14,x,y+14+Math.min(46,v*0.9),'#e8491f',3);
+    ctx.fillStyle='#42536e';
+    ctx.fillText('v = '+fnum(v,1)+' m/s',x+24,y+6);
+  }
+  function frame(){
+    const m=+$('#qdM').value,k=+$('#qdK').value,vl=lim();
+    v+=(10-(k/m)*v*v)*0.06;
+    if(v>vl)v=vl;
+    y+=Math.max(1.2,v*0.28);
+    if(y>H-42){y=34;v=0;}
+    draw();
+    $('#qdV').textContent=fnum(v,1)+' m/s';
+    $('#qdBar').style.width=Math.min(100,v/vl*100)+'%';
+    requestAnimationFrame(frame);
+  }
+  ['qdM','qdK'].forEach(id=>$('#'+id).addEventListener('input',()=>{v=0;y=34;labels();if(RM){v=lim()*0.99;y=H*0.5;draw();$('#qdV').textContent=fnum(v,1)+' m/s';$('#qdBar').style.width='99%';}}));
+  $$('#qdPresets .pill').forEach(p=>p.onclick=()=>{
+    $('#qdM').value=p.dataset.m;$('#qdK').value=p.dataset.k;
+    v=0;y=34;labels();
+    if(RM){v=lim()*0.99;y=H*0.5;draw();$('#qdV').textContent=fnum(v,1)+' m/s';$('#qdBar').style.width='99%';}
+  });
+  addEventListener('resize',()=>{size();draw()});
+  size();labels();
+  if(RM){v=lim()*0.99;y=H*0.5;draw();$('#qdV').textContent=fnum(v,1)+' m/s';$('#qdBar').style.width='99%';}
+  else requestAnimationFrame(frame);
+})();
+
+/* ================= QUIZ ================= */
+(function(){
+  const Q=[
+   {c:'Estático',q:'Um bloco de 10 kg está num plano horizontal com μe = 0,4 (g = 10 m/s²). A força de atrito estática MÁXIMA é:',o:['4 N','40 N','400 N','25 N'],a:1,e:'N = m·g = 100 N. f_e,máx = μe·N = 0,4·100 = 40 N.'},
+   {c:'Estático',q:'Se a força aplicada é MENOR que a atrito estática máxima, o bloco:',o:['desliza com atrito dinâmico','permanece em repouso, com atrito igual à força aplicada','entra em MRU','acelera'],a:1,e:'O atrito estático se ajusta: f_e = F aplicada, até o limite μe·N. É a força “camaleão”.'},
+   {c:'Dinâmico',q:'Um bloco de 20 kg desliza num plano com μd = 0,3 (g = 10 m/s²). A força de atrito dinâmica mede:',o:['6 N','60 N','600 N','3 N'],a:1,e:'f_d = μd·N = 0,3·(20·10) = 60 N — constante durante todo o deslizamento.'},
+   {c:'Conceitos',q:'Sobre os coeficientes de atrito, em geral:',o:['μe < μd','μe > μd','μe = μd sempre','não há relação entre eles'],a:1,e:'Por isso é mais difícil COMEÇAR a mover um móvel do que mantê-lo deslizando: as micro-soldas se formam em repouso.'},
+   {c:'Conceitos',q:'A força de atrito de escorregamento:',o:['depende da área aparente de contato','não depende da área aparente de contato','depende apenas do peso','é sempre nula em superfícies lisas'],a:1,e:'Resultado contra-intuitivo clássico: o que manda são o coeficiente μ e a normal N — não o tamanho da superfície encostada. Tijolo deitado ou em pé: mesmo atrito!'},
+   {c:'Conceitos',q:'O sentido da força de atrito é sempre:',o:['contrário ao movimento do corpo em relação ao solo','oposto ao movimento relativo (ou à tendência) entre as superfícies','para baixo','perpendicular à superfície de contato'],a:1,e:'Cuidado com referenciais: o que importa é o deslizamento (ou a tendência dele) ENTRE as superfícies em contato.'},
+   {c:'Conceitos',q:'Ao caminharmos para a frente, o atrito entre o pé e o chão:',o:['atrapalha o movimento, sempre','é a força que nos impulsiona para a frente','é nulo','aponta para trás em qualquer situação'],a:1,e:'O pé empurra o chão para TRÁS; o atrito reage empurrando o pé para FRENTE. Sem atrito, patinamos no lugar!'},
+   {c:'Resistência do ar',q:'Na velocidade limite de queda, o corpo:',o:['acelera cada vez mais','passa a cair em movimento uniforme','fica suspenso no ar','inverte o sentido do movimento'],a:1,e:'F_res = P ⟹ resultante nula ⟹ aceleração zero: a velocidade para de aumentar e o corpo segue em MRU.'},
+   {c:'Resistência do ar',q:'Na velocidade limite, a força de resistência do ar é:',o:['nula','menor que o peso','igual ao peso','maior que o peso'],a:2,e:'É o equilíbrio dinâmico da queda: F_res = P. Se o corpo acelerasse de novo, F_res cresceria e o frearia de volta.'},
+   {c:'Resistência do ar',q:'A resistência do ar sobre um veículo AUMENTA quando:',o:['a velocidade aumenta','a área frontal diminui','a densidade do ar diminui','o veículo fica mais aerodinâmico'],a:0,e:'F_res ≈ k·v²: dobra a velocidade, QUADRUPLICA a resistência. Área, forma e densidade do ar também influenciam.'}
+  ];
+  let qi=0,score=0,answered=false;
+  const card=$('#qCard'),bar=$('#qBar');
+  function render(){
+    answered=false;const q=Q[qi];
+    bar.style.width=(qi/Q.length*100)+'%';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="bdg b-blue">${q.c}</span>
+        <span class="mth" style="font-size:.85rem;color:var(--ink2)">Questão ${qi+1} de ${Q.length} · Acertos: <b style="color:var(--green)">${score}</b></span>
+      </div>
+      <h3 style="font-size:1.15rem;margin-bottom:16px">${q.q}</h3>
+      ${q.o.map((o,i)=>`<button class="qopt" data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}
+      <div class="qexp" id="qExp"></div>
+      <div style="text-align:right;margin-top:14px"><button class="btn" id="qNext" disabled>${qi===Q.length-1?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+    card.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    $('#qNext').onclick=()=>{qi++;qi<Q.length?render():result()};
+  }
+  function pick(i){
+    if(answered)return;answered=true;const q=Q[qi],opts=card.querySelectorAll('.qopt');
+    opts.forEach(o=>o.style.cursor='default');
+    if(i===q.a){score++;opts[i].classList.add('ok')}
+    else{opts[i].classList.add('bad');opts[q.a].classList.add('ok')}
+    const ex=$('#qExp');
+    ex.innerHTML=`<b>${i===q.a?'✅ Isso aí!':'❌ Quase lá!'}</b> ${q.e}`;ex.classList.add('show');
+    $('#qNext').disabled=false;
+  }
+  function result(){
+    bar.style.width='100%';
+    const pct=Math.round(score/Q.length*100);
+    let msg=pct>=90?'🚀 Domínio TOTAL! Do tranco estático à velocidade limite, nada escapa.':
+            pct>=70?'💪 Muito bom! Revise as questões comentadas que errou.':
+            pct>=50?'📈 Bom caminho! Volte à bancada de atrito e ao simulador de queda.':
+                    '🪂 Toda queda tem velocidade limite — e todo estudo tem decolagem. Refaça o percurso!';
+    card.innerHTML=`<div style="text-align:center;padding:16px 6px">
+      <p style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink2)">Resultado final</p>
+      <p class="bignum" style="font-size:3rem;margin:8px 0">${score}<span style="font-size:1.4rem;color:var(--ink2)">/${Q.length}</span></p>
+      <div class="qbar" style="max-width:280px;margin:0 auto 16px;background:#e2e9f3"><i style="width:${pct}%;background:linear-gradient(90deg,var(--blue),var(--green))"></i></div>
+      <p style="font-size:1.02rem;margin-bottom:20px">${msg}</p>
+      <button class="btn" id="qRe">🔄 Tentar novamente</button></div>`;
+    $('#qRe').onclick=()=>{qi=0;score=0;render()};
+  }
+  render();
+})();
+</script>
+</body>
+</html>

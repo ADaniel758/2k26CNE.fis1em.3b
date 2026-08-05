@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1c33">
+<title>Capítulo 11 — Forças em Trajetórias Curvilíneas | Colégio Nova Era • Sistema Farias Brito</title>
+<meta name="description" content="Material pedagógico interativo do Capítulo 11 — Forças em Trajetórias Curvilíneas. Física II, 1ª série, 3º Bimestre, Colégio Nova Era (Sistema Farias Brito). Prof. Anderson Daniel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3f6fb;--paper2:#fff;--grid:#dbe5f2;--grid2:#c9d8ec;--ink:#152440;--ink2:#42536e;--navy:#0e1c33;--navy2:#132844;--red:#e8491f;--red-d:#b83512;--red-s:#fdeae2;--amber:#ffb524;--amber-s:#fff3d2;--green:#0f9d6b;--green-s:#def5ec;--blue:#2b62ea;--blue-s:#e4ecff;--sh:0 12px 34px rgba(21,36,64,.12);--r:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;color:var(--ink);background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px),linear-gradient(var(--grid2) 1px,transparent 1px),linear-gradient(90deg,var(--grid2) 1px,transparent 1px);background-size:26px 26px,26px 26px,130px 130px,130px 130px;line-height:1.65;font-size:16.5px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:86px 0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.12}
+a{color:var(--blue)}
+.mth{font-family:'JetBrains Mono',monospace;font-size:.94em;white-space:nowrap}
+.hl{background:linear-gradient(180deg,transparent 52%,rgba(255,181,36,.6) 52%,rgba(255,181,36,.6) 94%,transparent 94%);padding:0 .12em}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--grid2);border-radius:99px;padding:.28rem .8rem;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.chip.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#cfe0ff}
+.bdg{display:inline-block;border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:700}
+.bdg.b-blue{background:var(--blue-s);color:var(--blue)}.bdg.b-green{background:var(--green-s);color:var(--green)}.bdg.b-amber{background:var(--amber-s);color:#9a6a00}.bdg.b-red{background:var(--red-s);color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:.72rem 1.35rem;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--red-d);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 4px 0 rgba(21,36,64,.35)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1c46b8}.btn.blue:active{box-shadow:0 1px 0 #1c46b8}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.2rem;z-index:99;border-radius:0 0 10px 0;text-decoration:none;font-weight:600}.skip:focus{left:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(243,246,251,.96);border-bottom:1px solid var(--grid2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logoMark{display:grid;place-items:center;width:36px;height:36px;background:var(--navy);color:var(--amber);border-radius:9px;font-family:'JetBrains Mono';font-size:.72rem;transform:rotate(-4deg);transition:transform .3s}
+.logo:hover .logoMark{transform:rotate(4deg) scale(1.06)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}.links::-webkit-scrollbar{display:none}
+.links a{font-size:.83rem;font-weight:600;color:var(--ink2);text-decoration:none;padding:.4rem .7rem;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover{background:var(--blue-s);color:var(--blue)}.links a.on{background:var(--navy);color:#fff}
+.links a.homeLink{background:var(--amber);color:var(--navy);font-weight:700}.links a.homeLink:hover{background:#ffc94d;color:var(--navy)}
+#navProg{position:absolute;bottom:-1px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .1s linear}
+.hero{position:relative;background:var(--navy);color:#eaf1ff;padding:150px 0 90px;overflow:hidden;background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);background-size:30px 30px}
+.hero::after{content:"F↺";position:absolute;right:-20px;top:-50px;font-family:'Bricolage Grotesque';font-weight:800;font-size:min(30vw,300px);color:transparent;-webkit-text-stroke:2px rgba(255,181,36,.13);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mask{display:block;overflow:hidden}.mask>span{display:block;transform:translateY(112%);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{max-width:54ch;color:#b9c9e6;font-size:1.05rem;margin-bottom:26px}
+.board{position:relative;background:var(--navy2);border:1px solid rgba(140,180,255,.2);border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.board-tag{position:absolute;top:-13px;left:22px;background:var(--amber);color:var(--navy);font-family:'JetBrains Mono';font-weight:700;font-size:.8rem;border-radius:8px;padding:.25rem .7rem;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#heroCanvas,#mcuCanvas,#mcaCanvas{width:100%;display:block;border-radius:10px}
+#mcuCanvas,#mcaCanvas{border:1px solid var(--grid2);background:#fff}
+.hvals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.hvals span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;border-radius:8px;padding:.22rem .55rem;background:rgba(255,255,255,.08)}
+.scrollcue{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#9db4dd;font-size:.85rem;text-decoration:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mq{background:var(--amber);color:var(--navy);overflow:hidden;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.mq-track{display:flex;gap:3rem;width:max-content;padding:.6rem 0;animation:mq 30s linear infinite;font-family:'JetBrains Mono';font-weight:700;font-size:.9rem;white-space:nowrap}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:14px}
+.snum{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(3.6rem,8vw,6rem);line-height:.9;color:transparent;-webkit-text-stroke:2.2px rgba(21,36,64,.3);user-select:none}
+.skick{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.shead h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800}
+.sintro{max-width:70ch;color:var(--ink2);margin-bottom:34px}
+.panel{background:var(--paper2);border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+h3.blk{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+h3.blk::before{content:"";width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg);flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .8rem;font-family:'Bricolage Grotesque';font-size:.85rem}
+.tbl td{padding:.5rem .8rem;border-bottom:1px solid var(--grid)}
+.tbl tr:hover td{background:var(--blue-s)}
+.note{border-left:6px solid var(--amber);background:var(--amber-s);border-radius:0 12px 12px 0;padding:14px 18px;font-size:.95rem}
+.note.red{border-color:var(--red);background:var(--red-s)}.note.green{border-color:var(--green);background:var(--green-s)}
+.note b.t{display:block;font-family:'Bricolage Grotesque';margin-bottom:2px}
+.desafio{border:2px dashed var(--blue);background:var(--blue-s);border-radius:12px;padding:0;margin-top:18px;overflow:hidden}
+.desafio summary{cursor:pointer;padding:12px 18px;font-family:'Bricolage Grotesque';font-weight:700;color:var(--blue);list-style:none;display:flex;align-items:center;gap:8px}
+.desafio summary::-webkit-details-marker{display:none}.desafio summary::after{content:"+";margin-left:auto;font-size:1.3rem;transition:transform .3s}
+.desafio[open] summary::after{transform:rotate(45deg)}
+.desafio .dbody{padding:0 18px 16px;font-size:.94rem}
+.desafio .dsol{margin-top:10px;background:#fff;border-left:5px solid var(--green);border-radius:0 10px 10px 0;padding:10px 14px}
+.qcard{position:relative;background:#fffdf4;border:1px solid #ead9b0;padding:26px 26px 20px;box-shadow:var(--sh);transform:rotate(-1.6deg);max-width:520px;transition:transform .35s}
+.qcard:hover{transform:rotate(0) scale(1.02)}
+.qcard::before{content:"";position:absolute;top:-13px;left:50%;width:98px;height:26px;background:rgba(255,181,36,.55);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
+.qcard p{font-style:italic;font-size:1.05rem;color:#4b4326}
+.qcard cite{display:block;margin-top:10px;font-style:normal;font-family:'Bricolage Grotesque';font-weight:700;font-size:.85rem;color:var(--red)}
+.sticky2{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}.sticky2 .stick{position:sticky;top:92px}
+.obj{display:flex;gap:14px;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:5px solid var(--blue);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.obj:hover{transform:translateX(6px);box-shadow:var(--sh);border-left-color:var(--red)}
+.obj .n{font-family:'JetBrains Mono';font-weight:700;color:var(--blue);flex:none}
+.obj .tags{margin-top:4px;display:flex;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st}
+.step{position:relative;padding:22px 22px 22px 66px;counter-increment:st;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:0}
+.step:first-child{border-left:1px solid rgba(21,36,64,.1);border-radius:14px 0 0 14px}.step:last-child{border-radius:0 14px 14px 0}
+.step::before{content:"0" counter(st);position:absolute;left:18px;top:20px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;color:var(--red)}
+.step h4{font-family:'Bricolage Grotesque';font-size:1rem;margin-bottom:4px}.step p{font-size:.86rem;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--red));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid var(--ink)}
+input:focus{outline:3px solid var(--blue-s);border-color:var(--blue)}
+.ctl{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ctl label{font-weight:600;font-size:.9rem;min-width:130px}
+.ctl output{font-family:'JetBrains Mono';font-weight:700;color:var(--red);min-width:80px;text-align:right}
+.idEq{background:#f2f6fc;border:1.5px solid var(--grid2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.idEq .lb{font-size:.75rem;font-weight:700;color:var(--ink2);display:block;margin-bottom:2px}
+.idEq b{font-family:'JetBrains Mono';font-size:1.25rem}
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s ease}
+.qcard2{background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.qopt{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid var(--grid2);border-radius:12px;padding:.8rem 1.1rem;margin-bottom:10px;font:600 .98rem 'Instrument Sans',sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
+.qopt:hover{border-color:var(--blue);transform:translateX(4px)}
+.qopt.ok{background:var(--green-s);border-color:var(--green);color:var(--green)}
+.qopt.bad{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.qexp{display:none;background:var(--blue-s);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:.93rem}
+.qexp.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.fichas{columns:3;column-gap:22px}
+.ficha{position:relative;break-inside:avoid;background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:8px;padding:26px 20px 18px;margin-bottom:22px;box-shadow:var(--sh);transform:rotate(-.7deg)}
+.ficha:nth-child(even){transform:rotate(.8deg)}
+.ficha::before{content:"";position:absolute;top:-11px;left:24px;width:74px;height:22px;background:rgba(43,98,234,.25);transform:rotate(-3deg);border-radius:2px}
+.ficha h4{font-family:'Bricolage Grotesque';font-size:1.02rem;margin-bottom:10px;color:var(--red)}
+.ficha ul{list-style:none;font-size:.88rem}
+.ficha li{padding:.32rem 0;border-bottom:1px dashed var(--grid)}.ficha li:last-child{border:0}
+.bncc{background:#fff;border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:24px}
+.bncc .code{font-family:'JetBrains Mono';font-weight:700;background:var(--navy);color:var(--amber);border-radius:8px;padding:.3rem .7rem;display:inline-block;margin-bottom:10px;font-size:.85rem}
+.bncc p{font-size:.9rem;color:var(--ink2)}
+.bncc .in{margin-top:10px;font-size:.84rem;background:var(--green-s);border-radius:8px;padding:.5rem .7rem;color:var(--green);font-weight:600}
+footer{background:var(--navy);color:#b9c9e6;padding:70px 0 40px;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+footer .qcard{margin:0 auto 34px;max-width:560px}
+.fgrid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:28px;font-size:.86rem}
+.fgrid b{color:#fff}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:70;background:var(--navy);color:var(--amber);border:0;border-radius:12px;width:48px;height:48px;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s}
+#toTop.show{opacity:1;pointer-events:auto}#toTop:hover{transform:translateY(-4px)}
+.darksec{background:var(--navy);color:#dfe9fb;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.darksec .snum{-webkit-text-stroke-color:rgba(255,181,36,.4)}.darksec .sintro{color:#a9bde0}
+@media(max-width:960px){
+ .hero-grid,.grid2,.grid3,.sticky2{grid-template-columns:1fr}.sticky2 .stick{position:static}
+ .steps{grid-template-columns:1fr 1fr}.step{border-left:1px solid rgba(21,36,64,.1);border-top:0}
+ .fichas{columns:2}.hero{padding-top:120px}}
+@media(max-width:600px){.steps,.fichas{grid-template-columns:1fr;columns:1}.shead{flex-direction:column;align-items:flex-start;gap:6px}section{padding:64px 0}.ctl label{min-width:100px}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}.mask>span{transform:none}.mq-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}}
+@media print{nav,.mq,#toTop,.scrollcue,.btn,.skip{display:none!important}body{background:#fff}section{padding:22px 0}.panel,.ficha,.bncc,.note,.qcard2{box-shadow:none;break-inside:avoid;border:1px solid #bbb}.reveal{opacity:1!important;transform:none!important}.hero{padding:30px 0;background:#0e1c33;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<a class="skip" href="#objetivos">Pular para o conteúdo</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo"><span class="logoMark">F↺</span><span>Colégio Nova Era <small style="font-weight:500;color:var(--ink2)">· Física II</small></span></a>
+    <div class="links">
+      <a class="homeLink" href="index.html" title="Voltar à Central da Física">← Central</a>
+      <a href="#objetivos">Objetivos</a><a href="#s111">11.1</a><a href="#s112">11.2</a><a href="#exercicios">Exercícios</a><a href="#resumo">Resumo</a><a href="#bncc">BNCC</a>
+    </div>
+  </div>
+  <div id="navProg"></div>
+</nav>
+
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="chip dark">Colégio Nova Era</span><span class="chip dark">Sistema Farias Brito</span>
+        <span class="chip dark">Física II · 3º Bimestre</span><span class="chip dark">Capítulo 11</span>
+      </div>
+      <h1>
+        <span class="mask"><span style="--d:.05s">Curvar sem sair</span></span>
+        <span class="mask"><span style="--d:.18s">do caminho:</span></span>
+        <span class="mask"><span style="--d:.31s"><em>Forças Curvilíneas</em></span></span>
+      </h1>
+      <p class="lead">Para fazer uma curva, não basta velocidade — é preciso uma força <b>puxando para o centro</b>. Da roda-gigante ao satélite, entenda a força centrípeta, a componente tangencial e o que muda num referencial que gira.</p>
+      <div class="note green" style="background:rgba(255,255,255,.08);border-color:var(--amber);color:#ffe3a1"><b class="t" style="color:#fff">🧭 Temas do capítulo</b>11.1 Movimentos curvilíneos uniformes · 11.2 Movimentos curvilíneos variados</div>
+      <br><a class="scrollcue" href="#s111">Começar pelo tema 11.1 &nbsp;⌄</a>
+    </div>
+    <div class="board reveal">
+      <span class="board-tag">movimento circular</span>
+      <canvas id="heroCanvas" height="400" role="img" aria-label="Corpo em trajetória circular com vetores de velocidade tangente e força centrípeta"></canvas>
+      <div class="hvals">
+        <span style="color:#ffd27a">Fcp = m·v²/R</span><span style="color:#ff9b7d">acp = v²/R</span>
+        <span style="color:#7fdcb8">Ft = m·at</span><span style="color:#9db4ff">F = √(Fcp²+Ft²)</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mqTrack">
+  <span>Fcp = m·v²/R</span><span>◆</span><span>acp = v²/R</span><span>◆</span><span>direção radial, sentido ao centro</span><span>◆</span><span>MCU: Ft = 0</span><span>◆</span><span>MCV: F = √(Fcp²+Ft²)</span><span>◆</span><span>força centrípeta não realiza trabalho</span><span>◆</span><span>v = ω·R</span><span>◆</span><span>referencial girante: força centrífuga</span><span>◆</span>
+</div></div>
+
+<main>
+
+<section id="roteiro" style="padding:60px 0">
+  <div class="wrap">
+    <p class="skick reveal">Como estudar este capítulo</p>
+    <div class="steps reveal" data-d="1">
+      <div class="step"><h4>Leia &amp; anote</h4><p>Definições e fórmulas escritas à mão fixam melhor.</p></div>
+      <div class="step"><h4>Gire os simuladores</h4><p>Arraste massa, velocidade e raio.</p></div>
+      <div class="step"><h4>Reproduza os cálculos</h4><p>Cada conta vira ferramenta sua.</p></div>
+      <div class="step"><h4>Teste-se no quiz</h4><p>12 questões comentadas fecham o percurso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="objetivos">
+  <div class="wrap sticky2">
+    <div class="stick">
+      <div class="shead"><span class="snum">🎯</span></div>
+      <p class="skick">Antes de girar</p>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px">Mapa de objetivos<br>do Capítulo 11</h2>
+      <p class="sintro" style="margin-bottom:24px">Sete habilidades que você vai dominar. Use o mapa como <b>bússola de estudo</b>: cada uma indica o tema onde será desenvolvida.</p>
+      <div class="qcard reveal">
+        <p>“A força não provém da capacidade física, mas de uma vontade indomável.”</p>
+        <cite>— Mahatma Gandhi (e a centrípeta, de uma geometria indomável)</cite>
+      </div>
+    </div>
+    <div id="objList"></div>
+  </div>
+</section>
+
+<!-- ================= 11.1 ================= -->
+<section id="s111">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">11.1</span><div><p class="skick">A força que curva</p><h2>Movimentos curvilíneos <span class="hl">uniformes</span></h2></div></header>
+    <p class="sintro reveal">Quando um corpo descreve uma curva com <b>velocidade escalar constante</b>, sua direção muda a cada instante. E mudar direção exige aceleração — e, portanto, uma força resultante apontando para o <b>centro</b> da curva.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">A força centrípeta</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">Fcp = m·v²/R&nbsp;&nbsp;&nbsp;e&nbsp;&nbsp;&nbsp;acp = v²/R</span></div>
+        <table class="tbl"><thead><tr><th>Característica</th><th>Da força centrípeta</th></tr></thead><tbody>
+          <tr><td>Módulo</td><td class="mth">Fcp = m·v²/R</td></tr>
+          <tr><td>Direção</td><td>radial (ao longo do raio)</td></tr>
+          <tr><td>Sentido</td><td>para o centro da curva</td></tr>
+          <tr><td>Efeito</td><td>muda a <b>direção</b> de v, não o módulo</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Força resultante, não força nova</b>A centrípeta não é uma força extra que aparece: é o <b>nome da resultante</b> quando ela aponta para o centro. Pode ser o atrito (carro na curva), a tração (pedra no barbante), a gravidade (satélite) ou a normal (looping).</div>
+        <div class="note red" style="margin-top:12px"><b class="t">⚠️ Ela não realiza trabalho</b>Como Fcp é sempre <b>perpendicular</b> ao deslocamento (tangente), o trabalho é nulo: ela curva o corpo sem acelerá-lo ou freá-lo.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: o carro na curva</summary>
+          <div class="dbody">
+            <p>Um carro de <span class="mth">1000 kg</span> faz uma curva de raio <span class="mth">50 m</span> a <span class="mth">20 m/s</span>. Qual a força centrípeta necessária? Quem a fornece?</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">Fcp = m·v²/R = 1000·400/50 = 8000 N</span>. Quem fornece é o <b>atrito</b> entre os pneus e o asfalto. Se o atrito máximo for menor que 8000 N, o carro derrapa para fora da curva.</div>
+          </div>
+        </details>
+      </div>
+      <!-- LABORATÓRIO MCU -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🎡 Simulador: laboratório do MCU</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste massa, velocidade e raio e veja a força centrípeta reagir. Os vetores mostram a velocidade (tangente) e a força (para o centro).</p>
+        <div class="ctl"><label for="mcM">massa m (kg)</label><input type="range" id="mcM" min="1" max="50" step="1" value="10" aria-label="Massa em quilogramas"><output id="mcMO">10</output></div>
+        <div class="ctl"><label for="mcV">velocidade v (m/s)</label><input type="range" id="mcV" min="1" max="30" step="1" value="10" aria-label="Velocidade em metros por segundo"><output id="mcVO">10</output></div>
+        <div class="ctl"><label for="mcR">raio R (m)</label><input type="range" id="mcR" min="5" max="100" step="5" value="50" aria-label="Raio em metros"><output id="mcRO">50</output></div>
+        <canvas id="mcuCanvas" height="260" role="img" aria-label="Corpo em movimento circular com vetores"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">acp = v²/R</span><b id="mcA" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">Fcp = m·v²/R</span><b id="mcF" style="color:var(--green)" aria-live="polite">—</b></div>
+        </div>
+        <div class="grid2" style="gap:12px">
+          <div class="idEq"><span class="lb">período T = 2πR/v</span><b id="mcT" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">frequência f = v/(2πR)</span><b id="mcFr" aria-live="polite">—</b></div>
+        </div>
+        <div class="note green" id="mcMsg" aria-live="polite" style="margin-top:12px"><b class="t" id="mcState">—</b><span id="mcExp"></span></div>
+      </div>
+    </div>
+
+    <div class="note reveal" style="margin-top:26px"><b class="t">🔗 Conexão com o tema 11.2</b>No MCU a resultante é <b>puramente centrípeta</b> (componente tangencial nula). Se o corpo também acelera ou freia ao longo da curva, entra em cena a componente <b>tangencial</b> — é o movimento curvilíneo variado.</div>
+  </div>
+</section>
+
+<!-- ================= 11.2 ================= -->
+<section id="s112">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">11.2</span><div><p class="skick">Duas componentes, uma resultante</p><h2>Movimentos curvilíneos <span class="hl">variados</span></h2></div></header>
+    <p class="sintro reveal">Se o corpo muda de direção <b>e</b> de rapidez ao mesmo tempo, a força resultante se divide em duas componentes perpendiculares: a <b>centrípeta</b> (curva) e a <b>tangencial</b> (acelera ou freia).</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Centrípeta × tangencial</h3>
+        <table class="tbl"><thead><tr><th>Componente</th><th>Direção</th><th>Efeito</th><th>Módulo</th></tr></thead><tbody>
+          <tr><td><span class="bdg b-amber">Centrípeta</span></td><td>radial (ao centro)</td><td>muda a <b>direção</b></td><td class="mth">Fcp = m·v²/R</td></tr>
+          <tr><td><span class="bdg b-red">Tangencial</span></td><td>tangente à curva</td><td>muda o <b>módulo</b> de v</td><td class="mth">Ft = m·at</td></tr>
+        </tbody></table>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-top:12px"><span class="mth" style="font-size:1.15rem">F = √(Fcp² + Ft²)</span></div>
+        <p style="font-size:.93rem;margin-top:12px">No <b>MCU</b>, <span class="mth">Ft = 0</span> e <span class="mth">F = Fcp</span>. No <b>MCV</b>, as duas coexistem: a resultante é a diagonal do retângulo formado por elas.</p>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: a diagonal</summary>
+          <div class="dbody">
+            <p>Num trecho de curva, <span class="mth">Fcp = 30 N</span> e <span class="mth">Ft = 40 N</span>. Qual o módulo da força resultante?</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">F = √(30² + 40²) = √(900+1600) = √2500 = 50 N</span>. Um clássico triângulo 3-4-5!</div>
+          </div>
+        </details>
+      </div>
+      <!-- COMPOSIÇÃO -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🧮 Simulador: composição centrípeta + tangencial</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste as duas componentes perpendiculares e veja a resultante nascer como a diagonal do retângulo.</p>
+        <div class="ctl"><label for="mcaFcp">Fcp — centrípeta (N)</label><input type="range" id="mcaFcp" min="0" max="100" step="5" value="60" aria-label="Força centrípeta em newtons"><output id="mcaFcpO">60</output></div>
+        <div class="ctl"><label for="mcaFt">Ft — tangencial (N)</label><input type="range" id="mcaFt" min="0" max="100" step="5" value="40" aria-label="Força tangencial em newtons"><output id="mcaFtO">40</output></div>
+        <canvas id="mcaCanvas" height="260" role="img" aria-label="Composição vetorial das forças centrípeta e tangencial"></canvas>
+        <div class="grid2" style="gap:12px;margin-top:12px">
+          <div class="idEq"><span class="lb">F = √(Fcp² + Ft²)</span><b id="mcaF" style="color:var(--green)" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">ângulo com a radial</span><b id="mcaAng" aria-live="polite">—</b></div>
+        </div>
+        <div class="note" style="margin-top:12px"><b class="t">👁️ Leia o vetor</b>Se <span class="mth">Ft = 0</span>, é MCU puro. Se <span class="mth">Ft &gt; 0</span> no sentido do movimento, o corpo acelera; se <span class="mth">Ft &lt; 0</span>, ele freia.</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel reveal">
+        <h3 class="blk">🌀 Referencial não inercial</h3>
+        <p style="font-size:.93rem;margin-bottom:10px">As Leis de Newton valem em referenciais <b>inerciais</b> (parados ou em MRU). Num carro fazendo curva — um referencial <b>acelerado</b> — quem está dentro sente-se “jogado para fora”. Para usar Newton aí, inventamos uma força fictícia: a <b>centrífuga</b>.</p>
+        <div class="note red"><b class="t">⚠️ Centrífuga não é força real</b>Ela não nasce de nenhuma interação física — é um artifício matemático para “consertar” Newton num referencial que gira. Do ponto de vista de quem está parado na calçada, não há força centrífuga: só a centrípeta puxando o corpo para dentro.</div>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🚗 Por que “somos jogados para fora”?</h3>
+        <p style="font-size:.93rem;margin-bottom:10px">Na verdade, seu corpo quer seguir em <b>linha reta</b> (inércia — 1ª Lei). É o carro que curva para dentro, empurrado pelo atrito. Você só “encosta” na porta porque ela te força a acompanhar a curva. A sensação de ser lançado para fora é a sua inércia resistindo à mudança de direção.</p>
+        <p style="font-size:.93rem;color:var(--ink2)">É o mesmo princípio do cinto de segurança: numa freada, seu corpo tende a seguir em frente, e o cinto fornece a força para te desacelerar junto com o carro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="exercicios" class="darksec">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">🏆</span><div><p class="skick" style="color:var(--amber)">Hora de brilhar</p><h2 style="color:#fff">Sala de exercícios</h2></div></header>
+    <p class="sintro reveal">12 questões comentadas cobrindo todos os objetivos do capítulo. Responda, leia cada comentário e tente o gabarito perfeito!</p>
+    <div class="quiz reveal" data-d="1">
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qcard2" id="qCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section id="resumo">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">✂️</span><div><p class="skick">Para colar no caderno</p><h2>Fichas de resumo do capítulo</h2></div></header>
+    <p class="sintro reveal">Dica: esta seção fica ótima <b>impressa</b> (Ctrl+P) para montar o caderno de revisão.</p>
+    <div class="fichas reveal" data-d="1">
+      <div class="ficha"><h4>1 · Força centrípeta</h4><ul style="font-size:.85rem">
+        <li class="mth">Fcp = m·v²/R</li><li class="mth">acp = v²/R</li><li>Direção radial, sentido ao centro</li><li>Muda a direção, não o módulo de v</li></ul></div>
+      <div class="ficha"><h4>2 · MCU</h4><ul style="font-size:.85rem">
+        <li>Resultante = Fcp (Ft = 0)</li><li>Velocidade escalar constante</li><li class="mth">T = 2πR/v · f = 1/T</li><li>Fcp não realiza trabalho</li></ul></div>
+      <div class="ficha"><h4>3 · MCV</h4><ul style="font-size:.85rem">
+        <li class="mth">Ft = m·at</li><li>Ft muda o módulo de v</li><li>Fcp muda a direção</li><li>As duas são perpendiculares</li></ul></div>
+      <div class="ficha"><h4>4 · Resultante total</h4><ul style="font-size:.85rem">
+        <li class="mth">F = √(Fcp² + Ft²)</li><li>Diagonal do retângulo</li><li>Ft=0 ⟹ MCU puro</li><li>Ex.: 3-4-5 ⟹ F=5</li></ul></div>
+      <div class="ficha"><h4>5 · Referencial não inercial</h4><ul style="font-size:.85rem">
+        <li>Centrífuga: força fictícia</li><li>Só existe no referencial girante</li><li>Inércia: corpo quer seguir reto</li><li>Calçada: só existe a centrípeta</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BNCC ================= -->
+<section id="bncc" style="padding-top:30px">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">📜</span><div><p class="skick">Alinhamento oficial</p><h2>Habilidades BNCC mobilizadas</h2></div></header>
+    <p class="sintro reveal">Habilidade da Base Nacional Comum Curricular trabalhada neste capítulo (descrição sintetizada para fins didáticos — consulte o texto oficial da BNCC).</p>
+    <div class="bncc reveal"><span class="code">EM13CNT301</span><span class="bdg b-blue">Modelagem e investigação</span>
+      <p>Construir e utilizar modelos físicos para descrever, analisar e prever movimentos — incluindo os circulares e curvilíneos — identificando as forças envolvidas e avaliando resultados em diferentes contextos.</p>
+      <div class="in">Neste capítulo: temas 11.1 e 11.2 — força centrípeta, componentes tangencial e centrípeta, e referenciais não inerciais.</div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="qcard reveal"><p>“Se vi mais longe, foi por estar de pé sobre os ombros de gigantes.”</p><cite>— Isaac Newton</cite></div>
+    <div class="fgrid">
+      <div><b>Prof. Anderson Daniel</b> · Física<br>Capítulo 11 — Forças em Trajetórias Curvilíneas · 3º Bimestre</div>
+      <div style="text-align:center"><b>Colégio Nova Era</b><br>Sistema Farias Brito de Ensino</div>
+      <div style="text-align:right">Física II · 1ª série · Ensino Médio<br><a href="index.html" style="color:var(--amber)">← Central da Física</a> · <a href="#topo" style="color:var(--amber)">Voltar ao topo ↑</a></div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;margin-top:26px;color:#7d90b5">Material pedagógico interativo · Gire, componha, entenda — toda curva tem um centro. 🎡</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fnum=(x,d=2)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+
+const navProg=$('#navProg');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  navProg.style.width=(p*100)+'%';
+  $('#toTop').classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){$$('.links a:not(.homeLink)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-40% 0px -50% 0px'});
+['objetivos','s111','s112','exercicios','resumo','bncc'].forEach(id=>{const s=document.getElementById(id);if(s)secIO.observe(s)});
+$('#mqTrack').innerHTML+=$('#mqTrack').innerHTML;
+
+function arrow(ctx,x1,y1,x2,y2,color,w=4){
+  ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=w;
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+  const a=Math.atan2(y2-y1,x2-x1);
+  ctx.beginPath();ctx.moveTo(x2,y2);
+  ctx.lineTo(x2-13*Math.cos(a-0.4),y2-13*Math.sin(a-0.4));
+  ctx.lineTo(x2-13*Math.cos(a+0.4),y2-13*Math.sin(a+0.4));ctx.fill();
+}
+
+/* ================= HERO: ÓRBITA ================= */
+(function(){
+  const cv=$('#heroCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,t=0;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-28;H=Math.min(400,Math.max(300,W*.8));
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,R=Math.min(W,H)*0.3;
+    ctx.strokeStyle='rgba(200,220,255,.35)';ctx.lineWidth=2;ctx.setLineDash([4,6]);
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='rgba(255,181,36,.9)';
+    ctx.beginPath();ctx.arc(cx,cy,6,0,7);ctx.fill();
+    const ang=RM?0.8:t;
+    const bx=cx+R*Math.cos(ang),by=cy-R*Math.sin(ang);
+    ctx.strokeStyle='rgba(200,220,255,.5)';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(bx,by);ctx.stroke();
+    const vx=-Math.sin(ang),vy=-Math.cos(ang);
+    arrow(ctx,bx,by,bx+vx*70,by+vy*70,'#7fdcb8');
+    const fx=(cx-bx),fy=(cy-by);const fn=Math.hypot(fx,fy)||1;
+    arrow(ctx,bx,by,bx+fx/fn*70,by+fy/fn*70,'#ff7a59');
+    ctx.fillStyle='#cfe0ff';ctx.beginPath();ctx.arc(bx,by,12,0,7);ctx.fill();
+    ctx.strokeStyle='#cfe0ff';ctx.stroke();
+    ctx.font='700 13px JetBrains Mono';
+    ctx.fillStyle='#7fdcb8';ctx.fillText('v (tangente)',bx+vx*80,by+vy*80);
+    ctx.fillStyle='#ff9b7d';ctx.fillText('Fcp',bx+fx/fn*80,by+fy/fn*80);
+  }
+  size();addEventListener('resize',()=>{size();draw()});
+  if(RM)draw();
+  else{(function anim(){t+=0.02;draw();requestAnimationFrame(anim)})()}
+})();
+
+/* ================= OBJETIVOS ================= */
+(function(){
+  const O=[["Analisar a variação da direção da velocidade pela ação da força centrípeta no MCU","11.1"],["Caracterizar o módulo, a direção e o sentido da força centrípeta","11.1"],["Analisar as forças resultantes em movimentos curvilíneos uniformes","11.1"],["Analisar a força resultante em movimentos curvilíneos variados","11.2"],["Apresentar as resultantes centrípeta e tangencial","11.2"],["Caracterizar o módulo, a direção e o sentido da resultante tangencial","11.2"],["Descrever o que ocorre em um referencial não inercial","11.2"]];
+  $('#objList').innerHTML=O.map((o,i)=>`<div class="obj reveal" data-d="${i%3}"><span class="n">${String(i+1).padStart(2,'0')}</span><div>${o[0]}<div class="tags"><span class="bdg b-blue">tema ${o[1]}</span></div></div></div>`).join('');
+  $$('#objList .reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+})();
+
+/* ================= LABORATÓRIO MCU ================= */
+(function(){
+  const cv=$('#mcuCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,t=0;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=260;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function vals(){
+    const m=+$('#mcM').value,v=+$('#mcV').value,R=+$('#mcR').value;
+    $('#mcMO').textContent=m;$('#mcVO').textContent=v;$('#mcRO').textContent=R;
+    const acp=v*v/R,Fcp=m*v*v/R,T=2*Math.PI*R/v,f=1/T;
+    $('#mcA').textContent=fnum(acp,2)+' m/s²';
+    $('#mcF').textContent=fnum(Fcp,1)+' N';
+    $('#mcT').textContent=fnum(T,2)+' s';
+    $('#mcFr').textContent=fnum(f,3)+' Hz';
+    $('#mcState').textContent='🎡 Movimento Circular Uniforme';
+    $('#mcExp').innerHTML=`A resultante é <b>puramente centrípeta</b> (Ft = 0): ela curva o corpo sem mudar sua rapidez. Módulo: <span class="mth">Fcp = ${fnum(m,0)}·${fnum(v,0)}²/${fnum(R,0)} = ${fnum(Fcp,1)} N</span>.`;
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,R=Math.min(W,H)*0.36;
+    ctx.strokeStyle='#c9d8ec';ctx.lineWidth=2;ctx.setLineDash([4,6]);
+    ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.stroke();ctx.setLineDash([]);
+    ctx.fillStyle='#ffb524';ctx.beginPath();ctx.arc(cx,cy,5,0,7);ctx.fill();
+    const v=+$('#mcV').value,Rr=+$('#mcR').value;
+    const w=v/Math.max(Rr,1);
+    const ang=RM?0.7:t*w*0.4;
+    const bx=cx+R*Math.cos(ang),by=cy-R*Math.sin(ang);
+    ctx.strokeStyle='#42536e';ctx.lineWidth=1.5;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(bx,by);ctx.stroke();
+    const vx=-Math.sin(ang),vy=-Math.cos(ang);
+    arrow(ctx,bx,by,bx+vx*56,by+vy*56,'#0f9d6b');
+    const fx=(cx-bx),fy=(cy-by);const fn=Math.hypot(fx,fy)||1;
+    arrow(ctx,bx,by,bx+fx/fn*56,by+fy/fn*56,'#e8491f');
+    ctx.fillStyle='#2b62ea';ctx.beginPath();ctx.arc(bx,by,10,0,7);ctx.fill();
+    ctx.strokeStyle='#2b62ea';ctx.stroke();
+    ctx.font='700 12px JetBrains Mono';
+    ctx.fillStyle='#0f9d6b';ctx.fillText('v',bx+vx*64,by+vy*64);
+    ctx.fillStyle='#e8491f';ctx.fillText('Fcp',bx+fx/fn*64,by+fy/fn*64);
+  }
+  function tick(){if(!RM){t+=0.05;draw();requestAnimationFrame(tick)}}
+  ['mcM','mcV','mcR'].forEach(id=>$('#'+id).addEventListener('input',()=>{vals();if(RM)draw();}));
+  addEventListener('resize',()=>{size();draw();});
+  size();vals();
+  if(RM)draw();else requestAnimationFrame(tick);
+})();
+
+/* ================= COMPOSIÇÃO MCV ================= */
+(function(){
+  const cv=$('#mcaCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr;
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=260;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function up(){
+    const Fcp=+$('#mcaFcp').value,Ft=+$('#mcaFt').value;
+    $('#mcaFcpO').textContent=Fcp;$('#mcaFtO').textContent=Ft;
+    const F=Math.hypot(Fcp,Ft);
+    const ang=Fcp>0?Math.atan(Ft/Fcp)*180/Math.PI:(Ft>0?90:0);
+    $('#mcaF').textContent=fnum(F,1)+' N';
+    $('#mcaAng').textContent=fnum(ang,1)+'°';
+    ctx.clearRect(0,0,W,H);
+    const cx=W/2,cy=H/2,sc=1.1;
+    const rx=cx,ry=cy; // origem
+    const fx2=rx-Fcp*sc, fy2=ry; // centrípeta aponta para a esquerda (radial, ao centro)
+    const tx2=rx, ty2=ry-Ft*sc; // tangencial aponta para cima
+    ctx.strokeStyle='#c9d8ec';ctx.lineWidth=1.5;ctx.setLineDash([4,4]);
+    ctx.beginPath();ctx.moveTo(fx2,ry);ctx.lineTo(fx2,ty2);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(rx,ty2);ctx.lineTo(fx2,ty2);ctx.stroke();ctx.setLineDash([]);
+    arrow(ctx,rx,ry,fx2,fy2,'#ffb524',5);
+    arrow(ctx,rx,ry,tx2,ty2,'#e8491f',5);
+    arrow(ctx,rx,ry,fx2,ty2,'#0f9d6b',5);
+    ctx.fillStyle='#2b62ea';ctx.beginPath();ctx.arc(rx,ry,7,0,7);ctx.fill();
+    ctx.font='700 12px JetBrains Mono';
+    ctx.fillStyle='#b57e00';ctx.fillText('Fcp',fx2-10,fy2+18);
+    ctx.fillStyle='#e8491f';ctx.fillText('Ft',tx2+8,ty2+4);
+    ctx.fillStyle='#0f9d6b';ctx.fillText('F',fx2-8,ty2-8);
+  }
+  ['mcaFcp','mcaFt'].forEach(id=>$('#'+id).addEventListener('input',up));
+  addEventListener('resize',()=>{size();up();});
+  size();up();
+})();
+
+/* ================= QUIZ ================= */
+(function(){
+  const Q=[
+   {c:'MCU',q:'No Movimento Curvilíneo Uniforme, a força resultante é:',o:['nula','puramente centrípeta','puramente tangencial','centrípeta + tangencial'],a:1,e:'No MCU a rapidez é constante, então Ft = 0. A resultante é só a centrípeta, apontando para o centro.'},
+   {c:'MCU',q:'A força centrípeta aponta:',o:['na direção tangente','para o centro da curva','para fora da curva','no sentido do movimento'],a:1,e:'Direção radial, sentido para o centro. É ela que curva a trajetória.'},
+   {c:'Fórmulas',q:'O módulo da força centrípeta é dado por:',o:['m·v/R','m·v²/R','m·R/v²','v²/(m·R)'],a:1,e:'Fcp = m·v²/R. E a aceleração centrípeta é acp = v²/R.'},
+   {c:'Fórmulas',q:'Dobrando a velocidade v de um corpo em MCU, a força centrípeta:',o:['dobra','quadruplica','cai pela metade','não muda'],a:1,e:'Como Fcp ∝ v², dobrar v multiplica Fcp por 2² = 4.'},
+   {c:'Trabalho',q:'O trabalho realizado pela força centrípeta é:',o:['motor','resistente','nulo','depende da massa'],a:2,e:'Fcp é sempre perpendicular ao deslocamento (tangente). Força perpendicular não realiza trabalho.'},
+   {c:'MCU',q:'No MCU, o que a força centrípeta muda é:',o:['o módulo da velocidade','a direção da velocidade','ambos','nenhum'],a:1,e:'Ela curva o corpo: muda a direção de v, mas mantém o módulo (rapidez) constante.'},
+   {c:'MCV',q:'A componente tangencial da força é responsável por:',o:['mudar a direção da trajetória','mudar o módulo da velocidade','manter a órbita','não produzir efeito'],a:1,e:'Ft = m·at acelera ou freia o corpo ao longo da curva, mudando sua rapidez.'},
+   {c:'MCV',q:'No movimento curvilíneo VARIADO, a força resultante é:',o:['só centrípeta','só tangencial','centrípeta + tangencial','nula'],a:2,e:'As duas componentes coexistem e são perpendiculares: F = √(Fcp² + Ft²).'},
+   {c:'MCV',q:'Se Fcp = 30 N e Ft = 40 N, o módulo da resultante é:',o:['70 N','50 N','12 N','1 N'],a:1,e:'F = √(30² + 40²) = √2500 = 50 N. Um clássico triângulo 3-4-5.'},
+   {c:'Referencial',q:'A força centrífuga é:',o:['uma força real em referenciais inerciais','uma força fictícia em referenciais não inerciais','sempre igual ao peso','uma força que não existe em hipótese alguma'],a:1,e:'Centrífuga é um artifício para usar Newton num referencial que gira. Do referencial inercial, só existe a centrípeta.'},
+   {c:'Referencial',q:'Para aplicar as Leis de Newton num referencial acelerado (não inercial), é necessário:',o:['nada, elas valem sempre','introduzir forças fictícias, como a centrífuga','abandonar a Física','usar apenas a 3ª Lei'],a:1,e:'Referenciais acelerados exigem forças fictícias para "consertar" as Leis de Newton.'},
+   {c:'Aplicações',q:'Num carro fazendo curva em estrada plana, a força centrípeta é fornecida:',o:['pelo peso','pela força normal','pelo atrito entre pneus e asfalto','pelo motor'],a:2,e:'O atrito lateral dos pneus puxa o carro para o centro da curva. Sem atrito suficiente, o carro derrapa.'}
+  ];
+  let qi=0,score=0,answered=false;
+  const card=$('#qCard'),bar=$('#qBar');
+  function render(){
+    answered=false;const q=Q[qi];
+    bar.style.width=(qi/Q.length*100)+'%';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="bdg b-blue">${q.c}</span>
+        <span class="mth" style="font-size:.85rem;color:var(--ink2)">Questão ${qi+1} de ${Q.length} · Acertos: <b style="color:var(--green)">${score}</b></span>
+      </div>
+      <h3 style="font-size:1.15rem;margin-bottom:16px">${q.q}</h3>
+      ${q.o.map((o,i)=>`<button class="qopt" data-i="${i}">${String.fromCharCode(65+i)}) ${o}</button>`).join('')}
+      <div class="qexp" id="qExp"></div>
+      <div style="text-align:right;margin-top:14px"><button class="btn" id="qNext" disabled>${qi===Q.length-1?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+    card.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    $('#qNext').onclick=()=>{qi++;qi<Q.length?render():result()};
+  }
+  function pick(i){
+    if(answered)return;answered=true;const q=Q[qi],opts=card.querySelectorAll('.qopt');
+    opts.forEach(o=>o.style.cursor='default');
+    if(i===q.a){score++;opts[i].classList.add('ok')}
+    else{opts[i].classList.add('bad');opts[q.a].classList.add('ok')}
+    const ex=$('#qExp');
+    ex.innerHTML=`<b>${i===q.a?'✅ Isso aí!':'❌ Quase lá!'}</b> ${q.e}`;ex.classList.add('show');
+    $('#qNext').disabled=false;
+  }
+  function result(){
+    bar.style.width='100%';
+    const pct=Math.round(score/Q.length*100);
+    let msg=pct>=90?'🚀 Domínio TOTAL! Da centrípeta à centrífuga, nada escapa.':
+            pct>=70?'💪 Muito bom! Revise as questões comentadas que errou.':
+            pct>=50?'📈 Bom caminho! Volte aos simuladores de MCU e composição de forças.':
+            '🎡 Toda curva tem um centro — e todo estudo, um recomeço. Refaça o percurso!';
+    card.innerHTML=`<div style="text-align:center;padding:16px 6px">
+      <p style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink2)">Resultado final</p>
+      <p class="bignum" style="font-size:3rem;margin:8px 0">${score}<span style="font-size:1.4rem;color:var(--ink2)">/${Q.length}</span></p>
+      <div class="qbar" style="max-width:280px;margin:0 auto 16px;background:#e2e9f3"><i style="width:${pct}%;background:linear-gradient(90deg,var(--blue),var(--green))"></i></div>
+      <p style="font-size:1.02rem;margin-bottom:20px">${msg}</p>
+      <button class="btn" id="qRe">🔄 Tentar novamente</button></div>`;
+    $('#qRe').onclick=()=>{qi=0;score=0;render()};
+  }
+  render();
+})();
+</script>
+</body>
+</html>

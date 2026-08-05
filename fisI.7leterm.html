@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0e1c33">
+<title>Capítulo 7 — As Leis da Termodinâmica | Colégio Nova Era • Sistema Farias Brito</title>
+<meta name="description" content="Material pedagógico interativo do Capítulo 7 — As Leis da Termodinâmica. Física I, 1ª série, 3º Bimestre, Colégio Nova Era (Sistema Farias Brito). Prof. Anderson Daniel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f6fb; --paper2:#ffffff;
+  --grid:#dbe5f2; --grid2:#c9d8ec;
+  --ink:#152440; --ink2:#42536e;
+  --navy:#0e1c33; --navy2:#132844;
+  --red:#e8491f; --red-d:#b83512; --red-s:#fdeae2;
+  --amber:#ffb524; --amber-s:#fff3d2;
+  --green:#0f9d6b; --green-s:#def5ec;
+  --blue:#2b62ea; --blue-s:#e4ecff;
+  --sh:0 12px 34px rgba(21,36,64,.12);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Instrument Sans',sans-serif;color:var(--ink);background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid) 1px,transparent 1px),
+    linear-gradient(var(--grid2) 1px,transparent 1px),
+    linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
+  background-size:26px 26px,26px 26px,130px 130px,130px 130px;
+  line-height:1.65;font-size:16.5px;
+}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+section{padding:86px 0}
+h1,h2,h3{font-family:'Bricolage Grotesque',sans-serif;line-height:1.12}
+a{color:var(--blue)}
+.mth{font-family:'JetBrains Mono',monospace;font-size:.94em;white-space:nowrap}
+.hl{background:linear-gradient(180deg,transparent 52%,rgba(255,181,36,.6) 52%,rgba(255,181,36,.6) 94%,transparent 94%);padding:0 .12em}
+.chip{display:inline-block;background:#fff;border:1.5px solid var(--grid2);border-radius:99px;padding:.28rem .8rem;font-size:.8rem;font-weight:600;color:var(--ink2)}
+.chip.dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#cfe0ff}
+.bdg{display:inline-block;border-radius:99px;padding:.15rem .6rem;font-size:.72rem;font-weight:700}
+.bdg.b-blue{background:var(--blue-s);color:var(--blue)}
+.bdg.b-green{background:var(--green-s);color:var(--green)}
+.bdg.b-amber{background:var(--amber-s);color:#9a6a00}
+.bdg.b-red{background:var(--red-s);color:var(--red)}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:10px;padding:.72rem 1.35rem;font:600 .95rem 'Instrument Sans',sans-serif;cursor:pointer;box-shadow:0 4px 0 var(--red-d);transition:transform .15s,box-shadow .15s,filter .15s;text-decoration:none}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--red-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 4px 0 rgba(21,36,64,.35)}
+.btn.blue{background:var(--blue);box-shadow:0 4px 0 #1c46b8}.btn.blue:active{box-shadow:0 1px 0 #1c46b8}
+.btn[disabled]{opacity:.4;cursor:not-allowed;transform:none!important}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--navy);color:#fff;padding:.7rem 1.2rem;z-index:99;border-radius:0 0 10px 0;text-decoration:none;font-weight:600}
+.skip:focus{left:0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+.reveal[data-d="1"]{transition-delay:.1s}.reveal[data-d="2"]{transition-delay:.2s}.reveal[data-d="3"]{transition-delay:.3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:60;background:rgba(243,246,251,.96);border-bottom:1px solid var(--grid2)}
+.nav-in{display:flex;align-items:center;gap:18px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.02rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.logoMark{display:grid;place-items:center;width:36px;height:36px;background:var(--navy);color:var(--amber);border-radius:9px;font-family:'JetBrains Mono';font-size:.78rem;transform:rotate(-4deg);transition:transform .3s}
+.logo:hover .logoMark{transform:rotate(4deg) scale(1.06)}
+.links{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links::-webkit-scrollbar{display:none}
+.links a{font-size:.83rem;font-weight:600;color:var(--ink2);text-decoration:none;padding:.4rem .7rem;border-radius:8px;white-space:nowrap;transition:background .2s,color .2s}
+.links a:hover{background:var(--blue-s);color:var(--blue)}
+.links a.on{background:var(--navy);color:#fff}
+.links a.homeLink{background:var(--amber);color:var(--navy);font-weight:700}
+.links a.homeLink:hover{background:#ffc94d;color:var(--navy)}
+#navProg{position:absolute;bottom:-1px;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--blue),var(--red));transition:width .1s linear}
+.hero{position:relative;background:var(--navy);color:#eaf1ff;padding:150px 0 90px;overflow:hidden;
+ background-image:linear-gradient(rgba(120,170,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.07) 1px,transparent 1px);background-size:30px 30px}
+.hero::after{content:"Q → τ";position:absolute;right:-30px;top:-50px;font-family:'Bricolage Grotesque';font-weight:800;font-size:min(30vw,300px);color:transparent;-webkit-text-stroke:2px rgba(255,181,36,.14);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;position:relative;z-index:2}
+.hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.mask{display:block;overflow:hidden}
+.mask>span{display:block;transform:translateY(112%);animation:rise .95s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:var(--d,0s)}
+@keyframes rise{to{transform:none}}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4rem);font-weight:800;letter-spacing:-.02em;margin-bottom:18px}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero p.lead{max-width:54ch;color:#b9c9e6;font-size:1.05rem;margin-bottom:22px}
+.board{position:relative;background:var(--navy2);border:1px solid rgba(140,180,255,.2);border-radius:18px;padding:14px;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.board-tag{position:absolute;top:-13px;left:22px;background:var(--amber);color:var(--navy);font-family:'JetBrains Mono';font-weight:700;font-size:.8rem;border-radius:8px;padding:.25rem .7rem;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+#heroCanvas{width:100%;display:block;border-radius:10px}
+.hvals{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;justify-content:center}
+.hvals span{font-family:'JetBrains Mono';font-size:.72rem;font-weight:700;border-radius:8px;padding:.22rem .55rem;background:rgba(255,255,255,.08)}
+.scrollcue{display:inline-flex;align-items:center;gap:8px;margin-top:26px;color:#9db4dd;font-size:.85rem;text-decoration:none;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+.mq{background:var(--amber);color:var(--navy);overflow:hidden;border-top:3px solid var(--navy);border-bottom:3px solid var(--navy)}
+.mq-track{display:flex;gap:3rem;width:max-content;padding:.6rem 0;animation:mq 30s linear infinite;font-family:'JetBrains Mono';font-weight:700;font-size:.9rem;white-space:nowrap}
+.mq:hover .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.shead{display:flex;align-items:flex-end;gap:20px;margin-bottom:14px}
+.snum{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(3.6rem,8vw,6rem);line-height:.9;color:transparent;-webkit-text-stroke:2.2px rgba(21,36,64,.3);user-select:none}
+.skick{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--red);margin-bottom:4px}
+.shead h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:800}
+.sintro{max-width:70ch;color:var(--ink2);margin-bottom:34px}
+.panel{background:var(--paper2);border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:26px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+h3.blk{font-size:1.15rem;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+h3.blk::before{content:"";width:12px;height:12px;background:var(--red);border-radius:3px;transform:rotate(45deg);flex:none}
+.tbl{width:100%;border-collapse:collapse;font-size:.95rem}
+.tbl th{background:var(--navy);color:#fff;text-align:left;padding:.55rem .8rem;font-family:'Bricolage Grotesque';font-size:.85rem}
+.tbl td{padding:.5rem .8rem;border-bottom:1px solid var(--grid)}
+.tbl tr:hover td{background:var(--blue-s)}
+.note{border-left:6px solid var(--amber);background:var(--amber-s);border-radius:0 12px 12px 0;padding:14px 18px;font-size:.95rem}
+.note.red{border-color:var(--red);background:var(--red-s)}
+.note.green{border-color:var(--green);background:var(--green-s)}
+.note b.t{display:block;font-family:'Bricolage Grotesque';margin-bottom:2px}
+.desafio{border:2px dashed var(--blue);background:var(--blue-s);border-radius:12px;padding:0;margin-top:18px;overflow:hidden}
+.desafio summary{cursor:pointer;padding:12px 18px;font-family:'Bricolage Grotesque';font-weight:700;color:var(--blue);list-style:none;display:flex;align-items:center;gap:8px}
+.desafio summary::-webkit-details-marker{display:none}
+.desafio summary::after{content:"+";margin-left:auto;font-size:1.3rem;transition:transform .3s}
+.desafio[open] summary::after{transform:rotate(45deg)}
+.desafio .dbody{padding:0 18px 16px;font-size:.94rem}
+.desafio .dsol{margin-top:10px;background:#fff;border-left:5px solid var(--green);border-radius:0 10px 10px 0;padding:10px 14px}
+.qcard{position:relative;background:#fffdf4;border:1px solid #ead9b0;padding:26px 26px 20px;box-shadow:var(--sh);transform:rotate(-1.6deg);max-width:520px;transition:transform .35s}
+.qcard:hover{transform:rotate(0) scale(1.02)}
+.qcard::before{content:"";position:absolute;top:-13px;left:50%;width:98px;height:26px;background:rgba(255,181,36,.55);transform:translateX(-50%) rotate(-3deg);border-radius:2px}
+.qcard p{font-style:italic;font-size:1.05rem;color:#4b4326}
+.qcard cite{display:block;margin-top:10px;font-style:normal;font-family:'Bricolage Grotesque';font-weight:700;font-size:.85rem;color:var(--red)}
+.sticky2{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start}
+.sticky2 .stick{position:sticky;top:92px}
+.obj{display:flex;gap:14px;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:5px solid var(--blue);border-radius:12px;padding:13px 16px;margin-bottom:10px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.obj:hover{transform:translateX(6px);box-shadow:var(--sh);border-left-color:var(--red)}
+.obj .n{font-family:'JetBrains Mono';font-weight:700;color:var(--blue);flex:none}
+.obj .tags{margin-top:4px;display:flex;gap:6px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:st}
+.step{position:relative;padding:22px 22px 22px 66px;counter-increment:st;background:#fff;border:1px solid rgba(21,36,64,.1);border-left:0}
+.step:first-child{border-left:1px solid rgba(21,36,64,.1);border-radius:14px 0 0 14px}
+.step:last-child{border-radius:0 14px 14px 0}
+.step::before{content:"0" counter(st);position:absolute;left:18px;top:20px;font-family:'Bricolage Grotesque';font-weight:800;font-size:1.6rem;color:var(--red)}
+.step h4{font-family:'Bricolage Grotesque';font-size:1rem;margin-bottom:4px}
+.step p{font-size:.86rem;color:var(--ink2)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:9px;border-radius:99px;background:linear-gradient(90deg,var(--blue),var(--red));outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:#fff;border:3.5px solid var(--ink);box-shadow:0 3px 8px rgba(0,0,0,.25);transition:transform .15s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.15)}
+input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:#fff;border:3.5px solid var(--ink)}
+input[type=number],input[type=text]{font:600 1rem 'JetBrains Mono',monospace;color:var(--ink);border:1.5px solid var(--grid2);border-radius:10px;padding:.55rem .8rem;background:#fff;width:100%}
+input:focus{outline:3px solid var(--blue-s);border-color:var(--blue)}
+.ctl{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ctl label{font-weight:600;font-size:.9rem;min-width:130px}
+.ctl output{font-family:'JetBrains Mono';font-weight:700;color:var(--red);min-width:80px;text-align:right}
+.bignum{font-family:'JetBrains Mono';font-weight:700;font-size:clamp(1.3rem,2.6vw,1.9rem);color:var(--ink)}
+#pvCanvas{width:100%;display:block;border-radius:10px;border:1px solid var(--grid2);background:#fff}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pill{border:1.5px solid var(--grid2);background:#fff;border-radius:99px;padding:.4rem .95rem;font:600 .85rem 'JetBrains Mono',monospace;cursor:pointer;transition:all .2s}
+.pill:hover{border-color:var(--blue)}
+.pill.on{background:var(--navy);color:var(--amber);border-color:var(--navy)}
+.stp{background:#fff;border:1px solid var(--grid2);border-left:5px solid var(--grid2);border-radius:10px;padding:12px 16px;margin-bottom:10px;opacity:.35;transform:translateX(-8px);transition:all .45s;filter:grayscale(1)}
+.stp.open{opacity:1;transform:none;border-left-color:var(--green);filter:none}
+.stp .sn{font-family:'JetBrains Mono';font-weight:700;color:var(--green);margin-right:8px}
+.idEq{background:#f2f6fc;border:1.5px solid var(--grid2);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.idEq .lb{font-size:.75rem;font-weight:700;color:var(--ink2);display:block;margin-bottom:2px}
+.idEq b{font-family:'JetBrains Mono';font-size:1.25rem}
+.flow{display:flex;gap:10px;align-items:stretch;margin:14px 0}
+.flowCol{flex:1;border-radius:10px;padding:10px;text-align:center;font-size:.8rem;font-weight:700}
+.flowBar{border-radius:6px;margin-top:6px;transition:height .3s}
+.entCase{background:#fff;border:1.5px solid var(--grid2);border-radius:12px;margin-bottom:10px;overflow:hidden}
+.entCase summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+.entCase summary::-webkit-details-marker{display:none}
+.entCase .eb{padding:0 16px 14px;font-size:.9rem;color:var(--ink2)}
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:10px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden;margin-bottom:22px}
+.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--green));transition:width .5s ease}
+.qcard2{background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:var(--r);box-shadow:var(--sh);padding:30px}
+.qopt{display:block;width:100%;text-align:left;background:#f7f9fd;border:1.5px solid var(--grid2);border-radius:12px;padding:.8rem 1.1rem;margin-bottom:10px;font:600 .98rem 'Instrument Sans',sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
+.qopt:hover{border-color:var(--blue);transform:translateX(4px)}
+.qopt.ok{background:var(--green-s);border-color:var(--green);color:var(--green)}
+.qopt.bad{background:var(--red-s);border-color:var(--red);color:var(--red)}
+.qexp{display:none;background:var(--blue-s);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:12px 16px;margin-top:14px;font-size:.93rem}
+.qexp.show{display:block;animation:pop .4s ease}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.fichas{columns:3;column-gap:22px}
+.ficha{position:relative;break-inside:avoid;background:#fff;border:1px solid rgba(21,36,64,.12);border-radius:8px;padding:26px 20px 18px;margin-bottom:22px;box-shadow:var(--sh);transform:rotate(-.7deg)}
+.ficha:nth-child(even){transform:rotate(.8deg)}
+.ficha::before{content:"";position:absolute;top:-11px;left:24px;width:74px;height:22px;background:rgba(43,98,234,.25);transform:rotate(-3deg);border-radius:2px}
+.ficha h4{font-family:'Bricolage Grotesque';font-size:1.02rem;margin-bottom:10px;color:var(--red)}
+.ficha ul{list-style:none;font-size:.88rem}
+.ficha li{padding:.32rem 0;border-bottom:1px dashed var(--grid)}
+.ficha li:last-child{border:0}
+.bncc{background:#fff;border:1px solid rgba(21,36,64,.1);border-radius:var(--r);box-shadow:var(--sh);padding:24px;transition:transform .3s,box-shadow .3s}
+.bncc:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(21,36,64,.18)}
+.bncc .code{font-family:'JetBrains Mono';font-weight:700;background:var(--navy);color:var(--amber);border-radius:8px;padding:.3rem .7rem;display:inline-block;margin-bottom:10px;font-size:.85rem}
+.bncc p{font-size:.9rem;color:var(--ink2)}
+.bncc .in{margin-top:10px;font-size:.84rem;background:var(--green-s);border-radius:8px;padding:.5rem .7rem;color:var(--green);font-weight:600}
+footer{background:var(--navy);color:#b9c9e6;padding:70px 0 40px;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+footer .qcard{margin:0 auto 34px;max-width:560px}
+.fgrid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.15);padding-top:28px;font-size:.86rem}
+.fgrid b{color:#fff}
+#toTop{position:fixed;right:22px;bottom:22px;z-index:70;background:var(--navy);color:var(--amber);border:0;border-radius:12px;width:48px;height:48px;font-size:1.2rem;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:all .3s}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{transform:translateY(-4px)}
+.darksec{background:var(--navy);color:#dfe9fb;background-image:linear-gradient(rgba(120,170,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,170,255,.06) 1px,transparent 1px);background-size:30px 30px}
+.darksec .snum{-webkit-text-stroke-color:rgba(255,181,36,.4)}
+.darksec .sintro{color:#a9bde0}
+@media(max-width:960px){
+  .hero-grid,.grid2,.grid3,.sticky2{grid-template-columns:1fr}
+  .sticky2 .stick{position:static}
+  .steps{grid-template-columns:1fr 1fr}
+  .step{border-left:1px solid rgba(21,36,64,.1);border-top:0}
+  .fichas{columns:2}
+  .hero{padding-top:120px}
+}
+@media(max-width:600px){
+  .steps,.fichas{grid-template-columns:1fr;columns:1}
+  .shead{flex-direction:column;align-items:flex-start;gap:6px}
+  section{padding:64px 0}
+  .ctl label{min-width:100px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .mask>span{transform:none}
+  .mq-track{animation:none;flex-wrap:wrap;width:auto;white-space:normal}
+}
+@media print{
+  nav,.mq,#toTop,.scrollcue,.btn,.pills,button,.skip{display:none!important}
+  body{background:#fff}
+  section{padding:22px 0}
+  .panel,.ficha,.bncc,.note,.qcard2{box-shadow:none;break-inside:avoid;border:1px solid #bbb}
+  .reveal{opacity:1!important;transform:none!important}
+  .hero{padding:30px 0;background:#0e1c33;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#objetivos">Pular para o conteúdo</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#topo"><span class="logoMark">Q→τ</span><span>Colégio Nova Era <small style="font-weight:500;color:var(--ink2)">· Física I</small></span></a>
+    <div class="links">
+      <a class="homeLink" href="index.html" title="Voltar à Central da Física">← Central</a>
+      <a href="#objetivos">Objetivos</a><a href="#s71">7.1</a><a href="#s72">7.2</a><a href="#s73">7.3</a><a href="#s74">7.4</a><a href="#s75">7.5</a><a href="#exercicios">Exercícios</a><a href="#resumo">Resumo</a><a href="#bncc">BNCC</a>
+    </div>
+  </div>
+  <div id="navProg"></div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero" id="topo">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="chips">
+        <span class="chip dark">Colégio Nova Era</span><span class="chip dark">Sistema Farias Brito</span>
+        <span class="chip dark">Física I · 3º Bimestre</span><span class="chip dark">Capítulo 7</span>
+      </div>
+      <h1>
+        <span class="mask"><span style="--d:.05s">Calor, trabalho e</span></span>
+        <span class="mask"><span style="--d:.18s">a arte de transformar</span></span>
+        <span class="mask"><span style="--d:.31s"><em>energia</em></span></span>
+      </h1>
+      <p class="lead">Por que nenhum motor aproveita 100% do calor? Por que o café esfria sozinho, mas nunca esquenta sozinho? As leis da Termodinâmica respondem — e este capítulo as coloca em movimento com cinco simuladores e quatorze questões comentadas.</p>
+      <div class="note green" style="background:rgba(255,255,255,.08);border-color:var(--amber);color:#ffe3a1"><b class="t" style="color:#fff">🧭 Temas do capítulo</b>7.1 Calor e trabalho · 7.2 Conservação da energia · 7.3 Transformações gasosas · 7.4 Calor em trabalho · 7.5 Degradação da energia</div>
+      <br><a class="scrollcue" href="#s71">Começar pelo tema 7.1 &nbsp;⌄</a>
+    </div>
+    <div class="board reveal">
+      <span class="board-tag">máquina térmica em ação</span>
+      <canvas id="heroCanvas" height="400" role="img" aria-label="Cilindro com pistão animado mostrando calor entrando e trabalho saindo"></canvas>
+      <div class="hvals">
+        <span style="color:#ffd27a" id="hQ">Q > 0 (recebe calor)</span><span style="color:#9db4ff" id="hT">τ > 0 (expande)</span>
+        <span style="color:#7fdcb8" id="hU">ΔU = Q − τ</span><span style="color:#c3cede" id="hS">ΔS ≥ 0</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="mq" aria-hidden="true"><div class="mq-track" id="mqTrack">
+  <span>ΔU = Q − τ</span><span>◆</span><span>τ = p·ΔV</span><span>◆</span><span>η = 1 − Q_f/Q_q</span><span>◆</span><span>η_C = 1 − T_f/T_q</span><span>◆</span><span>ΔS = Q/T</span><span>◆</span><span>U = (3/2)·n·R·T</span><span>◆</span><span>1 cal = 4,186 J</span><span>◆</span><span>p·V = n·R·T</span><span>◆</span><span>0 K = −273,15 °C</span><span>◆</span>
+</div></div>
+
+<main>
+
+<!-- ================= ROTEIRO ================= -->
+<section id="roteiro" style="padding:60px 0">
+  <div class="wrap">
+    <p class="skick reveal">Como estudar este capítulo</p>
+    <div class="steps reveal" data-d="1">
+      <div class="step"><h4>Leia &amp; anote</h4><p>Copie as leis com suas palavras; formule sinais.</p></div>
+      <div class="step"><h4>Opere os simuladores</h4><p>p×V, 1ª Lei, máquinas térmicas e entropia.</p></div>
+      <div class="step"><h4>Confira unidades</h4><p>J, cal, K: a unidade certa evita metade dos erros.</p></div>
+      <div class="step"><h4>Teste-se no quiz</h4><p>14 questões comentadas fecham o percurso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OBJETIVOS ================= -->
+<section id="objetivos">
+  <div class="wrap sticky2">
+    <div class="stick">
+      <div class="shead"><span class="snum">🎯</span></div>
+      <p class="skick">Antes de aquecer os motores</p>
+      <h2 style="font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:12px">Mapa de objetivos<br>do Capítulo 7</h2>
+      <p class="sintro" style="margin-bottom:24px">Vinte habilidades que você vai dominar. Use o mapa como <b>bússola de estudo</b>: cada uma indica o tema onde será desenvolvida.</p>
+      <div class="qcard reveal">
+        <p>“A energia do mundo é constante; a entropia do mundo tende a um máximo.”</p>
+        <cite>— Rudolf Clausius (1865)</cite>
+      </div>
+    </div>
+    <div id="objList"></div>
+  </div>
+</section>
+
+<!-- ================= 7.1 ================= -->
+<section id="s71">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">7.1</span><div><p class="skick">Duas moedas de troca</p><h2>Calor e <span class="hl">trabalho</span></h2></div></header>
+    <p class="sintro reveal">Calor e trabalho são duas formas de <b>transferir energia</b> entre sistemas. James Joule mostrou, com um engenhoso aparato de pás e pesos, que ambas se convertem: <span class="mth">1 cal = 4,186 J</span>.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Trabalho de um gás</h3>
+        <p style="font-size:.94rem">Quando um gás <b>expande</b> empurrando um pistão, ele realiza trabalho sobre a vizinhança. Na transformação <b>isobárica</b> (pressão constante):</p>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center;margin:12px 0"><span class="mth" style="font-size:1.3rem">τ = p · ΔV</span></div>
+        <table class="tbl"><thead><tr><th>Situação</th><th>ΔV</th><th>τ</th><th>Quem realiza?</th></tr></thead><tbody>
+          <tr><td>Expansão</td><td class="mth">&gt; 0</td><td class="mth">τ &gt; 0</td><td>o gás realiza</td></tr>
+          <tr><td>Compressão</td><td class="mth">&lt; 0</td><td class="mth">τ &lt; 0</td><td>realizam sobre o gás</td></tr>
+          <tr><td>Volume constante</td><td class="mth">= 0</td><td class="mth">τ = 0</td><td>ninguém!</td></tr>
+        </tbody></table>
+        <div class="note" style="margin-top:14px"><b class="t">📌 Leitura gráfica</b>No diagrama <span class="mth">p × V</span>, o trabalho é numericamente igual à <b>área sob a curva</b> da transformação — vale para qualquer transformação, não só a isobárica.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido</summary>
+          <div class="dbody">
+            <p>Um gás expande isobaricamente sob <span class="mth">p = 5×10⁵ Pa</span>, de <span class="mth">2×10⁻³ m³</span> para <span class="mth">6×10⁻³ m³</span>. Qual o trabalho?</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">τ = p·ΔV = 5×10⁵ · 4×10⁻³ = 2000 J</span>. Positivo: o gás realizou trabalho (expansão).</div>
+          </div>
+        </details>
+      </div>
+      <!-- SIMULADOR p×V -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🧪 Simulador: trabalho no diagrama p × V</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Escolha a transformação, ajuste os controles e veja a <b>área que vale trabalho</b> se desenhar. Unidades: p em <span class="mth">10⁵ Pa</span>, V em <span class="mth">10⁻³ m³</span>.</p>
+        <div class="pills" id="pvModes">
+          <button class="pill on" data-m="isobarica">Isobárica</button>
+          <button class="pill" data-m="isocorica">Isocórica</button>
+          <button class="pill" data-m="isotermica">Isotérmica</button>
+          <button class="pill" data-m="adiabatica">Adiabática</button>
+          <button class="pill" data-m="ciclica">Cíclica</button>
+        </div>
+        <canvas id="pvCanvas" height="320" role="img" aria-label="Diagrama pressão por volume da transformação escolhida"></canvas>
+        <div id="pvCtls" style="margin-top:14px"></div>
+        <div class="note green" id="pvOut" aria-live="polite" style="margin-top:12px"><b class="t" id="pvVal">τ = —</b><span id="pvExp"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7.2 ================= -->
+<section id="s72">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">7.2</span><div><p class="skick">A contabilidade da energia</p><h2>A Primeira Lei da <span class="hl">Termodinâmica</span></h2></div></header>
+    <p class="sintro reveal">A energia interna <span class="mth">U</span> é a energia microscópica do sistema (agitação das moléculas). Num gás ideal monoatômico, <span class="mth">U = (3/2)·n·R·T</span> — ou seja, <b>energia interna e temperatura andam juntas</b>: se U sobe, T sobe.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">O princípio da conservação</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.4rem">ΔU = Q − τ</span></div>
+        <p style="font-size:.93rem">Convenção de sinais (gás como sistema): <span class="mth">Q &gt; 0</span> quando o gás <b>recebe</b> calor; <span class="mth">τ &gt; 0</span> quando o gás <b>realiza</b> trabalho (expande).</p>
+        <table class="tbl" style="margin-top:12px"><thead><tr><th>Entrada/saída</th><th>Sinal</th><th>Efeito em U</th></tr></thead><tbody>
+          <tr><td>Recebe calor</td><td class="mth">Q &gt; 0</td><td>aumenta</td></tr>
+          <tr><td>Perde calor</td><td class="mth">Q &lt; 0</td><td>diminui</td></tr>
+          <tr><td>Expande (realiza τ)</td><td class="mth">τ &gt; 0</td><td>diminui</td></tr>
+          <tr><td>É comprimido</td><td class="mth">τ &lt; 0</td><td>aumenta</td></tr>
+        </tbody></table>
+        <div class="note red" style="margin-top:14px"><b class="t">⚠️ Pegadinha de prova</b>Gás que <b>expande sem trocar calor</b> (expansão adiabática): <span class="mth">Q = 0</span>, <span class="mth">τ &gt; 0</span> ⟹ <span class="mth">ΔU &lt; 0</span> → ele <b>esfria</b>! É assim que funciona o spray gelado de desodorante.</div>
+      </div>
+      <!-- BANCADA DA 1ª LEI -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">⚖️ Simulador: bancada da Primeira Lei</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste o calor trocado e o trabalho realizado e veja a energia interna reagir — junto com a “temperatura” do gás.</p>
+        <div class="ctl"><label for="flQ">calor Q (J)</label><input type="range" id="flQ" min="-800" max="1500" step="25" value="600" aria-label="Calor em joules"><output id="flQO">600</output></div>
+        <div class="ctl"><label for="flT">trabalho τ (J)</label><input type="range" id="flT" min="-800" max="1500" step="25" value="250" aria-label="Trabalho em joules"><output id="flTO">250</output></div>
+        <div class="pills" id="flPresets">
+          <button class="pill" data-q="400" data-t="0">Aquecimento isocórico</button>
+          <button class="pill" data-q="600" data-t="250">Expansão isobárica</button>
+          <button class="pill" data-q="0" data-t="-300">Compressão adiabática</button>
+          <button class="pill" data-q="400" data-t="400">Expansão isotérmica</button>
+        </div>
+        <div class="idEq"><span class="lb">ΔU = Q − τ</span><b id="flU" aria-live="polite">—</b></div>
+        <div style="height:18px;border-radius:99px;background:#e3eaf4;overflow:hidden;margin:8px 0"><i id="flBar" style="display:block;height:100%;width:50%;background:linear-gradient(90deg,#2b62ea,#e8491f);transition:width .3s"></i></div>
+        <p style="font-size:.9rem" id="flMsg" aria-live="polite">—</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7.3 ================= -->
+<section id="s73">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">7.3</span><div><p class="skick">Cada transformação, sua regra</p><h2>Transformações de um <span class="hl">gás ideal</span></h2></div></header>
+    <p class="sintro reveal">As quatro transformações clássicas são casos particulares da Primeira Lei. Decorar o quadro abaixo é ganhar pontos de graça na prova.</p>
+
+    <div class="panel reveal">
+      <h3 class="blk">O quadro de ouro</h3>
+      <table class="tbl"><thead><tr><th>Transformação</th><th>Constante</th><th>Consequência na 1ª Lei</th><th>Trabalho</th></tr></thead><tbody>
+        <tr><td><span class="bdg b-blue">Isocórica</span> (isovolumétrica)</td><td class="mth">V</td><td class="mth">τ = 0 ⟹ ΔU = Q</td><td class="mth">0</td></tr>
+        <tr><td><span class="bdg b-green">Isobárica</span></td><td class="mth">p</td><td class="mth">Q = ΔU + τ</td><td class="mth">p·ΔV</td></tr>
+        <tr><td><span class="bdg b-amber">Isotérmica</span></td><td class="mth">T</td><td class="mth">ΔU = 0 ⟹ Q = τ</td><td class="mth">nRT·ln(V₂/V₁)</td></tr>
+        <tr><td><span class="bdg b-red">Adiabática</span></td><td class="mth">Q = 0</td><td class="mth">ΔU = −τ</td><td class="mth">(p₁V₁ − p₂V₂)/(γ−1)</td></tr>
+      </tbody></table>
+      <div class="note" style="margin-top:14px"><b class="t">📌 Sobre a adiabática</b>É rápida demais para trocar calor (ex.: compressão no cilindro do motor). Comprimir aquece (<span class="mth">τ &lt; 0 ⟹ ΔU &gt; 0</span>); expandir esfria.</div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel reveal">
+        <h3 class="blk">🔄 Transformações cíclicas</h3>
+        <p style="font-size:.94rem;margin-bottom:10px">Um <b>ciclo</b> termina onde começou: <span class="mth">ΔU_ciclo = 0</span>. Logo, pela 1ª Lei:</p>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.15rem">Q_líquido = τ_ciclo = área interna do ciclo</span></div>
+        <p style="font-size:.92rem;color:var(--ink2)">Sentido <b>horário</b> no p×V: ciclo <b>motor</b> (recebe calor líquido, realiza trabalho). Sentido <b>anti-horário</b>: ciclo <b>frigorífico</b> (recebe trabalho, retira calor).</p>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: ciclo retangular</summary>
+          <div class="dbody">
+            <p>Um ciclo retangular no p×V vai de <span class="mth">2×10⁵</span> a <span class="mth">6×10⁵ Pa</span> e de <span class="mth">1×10⁻³</span> a <span class="mth">4×10⁻³ m³</span>, em sentido horário. Qual o trabalho por ciclo?</p>
+            <div class="dsol"><b>Resolução:</b> área = Δp·ΔV = <span class="mth">4×10⁵ · 3×10⁻³ = 1200 J</span> por ciclo. Horário ⟹ máquina térmica.</div>
+          </div>
+        </details>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">✍️ Exemplo guiado: expansão isobárica completa</h3>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--blue)"><span class="sn">1.</span>Gás sob <span class="mth">p = 3×10⁵ Pa</span> recebe <span class="mth">Q = 900 J</span> e expande de <span class="mth">1×10⁻³</span> para <span class="mth">3×10⁻³ m³</span>.</div>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--blue)"><span class="sn">2.</span>Trabalho: <span class="mth">τ = p·ΔV = 3×10⁵·2×10⁻³ = 600 J</span></div>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--blue)"><span class="sn">3.</span>Primeira Lei: <span class="mth">ΔU = Q − τ = 900 − 600 = 300 J</span></div>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--green)"><span class="sn">4.</span><span class="mth">ΔU &gt; 0</span> ⟹ a temperatura do gás <b>aumentou</b>. ✔</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7.4 ================= -->
+<section id="s74">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">7.4</span><div><p class="skick">A grande ambição</p><h2>A conversão de calor em <span class="hl">trabalho</span></h2></div></header>
+    <p class="sintro reveal">Máquinas térmicas operam em <b>ciclo</b>: recebem calor <span class="mth">Q_q</span> da fonte quente, convertem parte em trabalho <span class="mth">τ</span> e rejeitam o resto, <span class="mth">Q_f</span>, à fonte fria. Nenhuma escapa disso — é a Segunda Lei cobrando seu pedágio.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">Máquina térmica: as contas</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:10px"><span class="mth" style="font-size:1.1rem">τ = Q_q − Q_f</span></div>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.1rem">η = τ/Q_q = 1 − Q_f/Q_q</span></div>
+        <p style="font-size:.93rem">O rendimento <span class="mth">η</span> é sempre <b>menor que 1</b>: parte do calor é obrigatoriamente rejeitada. Em porcentagem, multiplica-se por 100.</p>
+        <h3 class="blk" style="margin-top:16px">✍️ Exemplo guiado</h3>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--blue)"><span class="sn">1.</span>Motor com <span class="mth">η = 30%</span> recebe <span class="mth">Q_q = 1000 J</span> por ciclo.</div>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--blue)"><span class="sn">2.</span>Trabalho útil: <span class="mth">τ = η·Q_q = 0,30·1000 = 300 J</span></div>
+        <div class="stp open" style="opacity:1;transform:none;filter:none;border-left-color:var(--green)"><span class="sn">3.</span>Rejeitado à fonte fria: <span class="mth">Q_f = Q_q − τ = 700 J</span> — a maior parte!</div>
+      </div>
+      <!-- BANCADA DA MÁQUINA -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🏭 Simulador: bancada da máquina térmica</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Ajuste os calores e veja o destino de cada joule — nada desaparece, tudo se contabiliza.</p>
+        <div class="ctl"><label for="hmQq">Q_q — fonte quente (J)</label><input type="range" id="hmQq" min="400" max="2000" step="50" value="1000" aria-label="Calor da fonte quente"><output id="hmQqO">1000</output></div>
+        <div class="ctl"><label for="hmQf">Q_f — fonte fria (J)</label><input type="range" id="hmQf" min="0" max="1000" step="50" value="700" aria-label="Calor rejeitado à fonte fria"><output id="hmQfO">700</output></div>
+        <div class="pills" id="hmPresets">
+          <button class="pill" data-q="1000" data-f="850">Máquina a vapor (~15%)</button>
+          <button class="pill" data-q="1000" data-f="750">Motor a gasolina (~25%)</button>
+          <button class="pill" data-q="1000" data-f="600">Motor diesel (~40%)</button>
+        </div>
+        <div class="flow" aria-hidden="true">
+          <div class="flowCol" style="background:var(--amber-s);color:#9a6a00">Q_q<div class="flowBar" id="hmBq" style="background:var(--amber);height:60px"></div></div>
+          <div class="flowCol" style="background:var(--blue-s);color:var(--blue)">τ útil<div class="flowBar" id="hmBt" style="background:var(--blue);height:30px"></div></div>
+          <div class="flowCol" style="background:var(--red-s);color:var(--red)">Q_f<div class="flowBar" id="hmBf" style="background:var(--red);height:42px"></div></div>
+        </div>
+        <div class="grid2" style="gap:12px">
+          <div class="idEq"><span class="lb">τ = Q_q − Q_f</span><b id="hmTau" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">η = τ / Q_q</span><b id="hmEta" style="color:var(--green)" aria-live="polite">—</b></div>
+        </div>
+        <p style="font-size:.88rem;color:var(--ink2)" id="hmMsg" aria-live="polite">Como manda a 2ª Lei: parte do calor é sempre rejeitada. η &lt; 100%, sempre.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel reveal">
+        <h3 class="blk">❄️ Máquinas frigoríficas: o ciclo ao contrário</h3>
+        <p style="font-size:.94rem;margin-bottom:10px">Geladeiras e ar-condicionados fazem o “impossível espontâneo” à força de trabalho: <b>retiram</b> calor <span class="mth">Q_f</span> da fonte fria e <b>despejam</b> <span class="mth">Q_q = Q_f + τ</span> na fonte quente.</p>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.1rem">coeficiente de performance: ω = Q_f / τ</span></div>
+        <div class="note"><b class="t">📌 Curiosidade</b>É por isso que a grade traseira da geladeira esquenta: ela despeja no ambiente o calor retirado dos alimentos <b>mais</b> o calor equivalente ao trabalho do compressor.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: a geladeira</summary>
+          <div class="dbody">
+            <p>Uma geladeira retira <span class="mth">200 J</span> da fonte fria por ciclo, consumindo <span class="mth">50 J</span> de trabalho. Qual o coeficiente de performance e quanto calor é despejado na cozinha?</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">ω = Q_f/τ = 200/50 = 4</span>. Calor despejado: <span class="mth">Q_q = Q_f + τ = 250 J</span> por ciclo.</div>
+          </div>
+        </details>
+      </div>
+      <!-- CARNOT -->
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🔥 Simulador: motor de Carnot (o limite teórico)</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Sadi Carnot mostrou, em 1824, que o rendimento máximo depende <b>só das temperaturas absolutas</b> das fontes:</p>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">η_C = 1 − T_f/T_q</span></div>
+        <div class="ctl"><label for="cnTq">T_q — fonte quente (K)</label><input type="range" id="cnTq" min="400" max="1200" step="10" value="600" aria-label="Temperatura da fonte quente em kelvin"><output id="cnTqO">600</output></div>
+        <div class="ctl"><label for="cnTf">T_f — fonte fria (K)</label><input type="range" id="cnTf" min="100" max="1190" step="10" value="300" aria-label="Temperatura da fonte fria em kelvin"><output id="cnTfO">300</output></div>
+        <div class="grid2" style="gap:12px">
+          <div class="idEq"><span class="lb">η máximo (Carnot)</span><b id="cnEta" style="color:var(--green)" aria-live="polite">—</b></div>
+          <div class="idEq"><span class="lb">Em graus Celsius</span><b id="cnDeg" style="font-size:1rem" aria-live="polite">—</b></div>
+        </div>
+        <div class="note red" style="margin-top:12px"><b class="t">⚠️ Temperaturas SEMPRE em kelvin!</b>E nenhuma máquina real supera Carnot operando entre as mesmas fontes: <span class="mth">η_real &lt; η_C</span>.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 7.5 ================= -->
+<section id="s75">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">7.5</span><div><p class="skick">A seta do tempo</p><h2>O princípio da <span class="hl">degradação da energia</span></h2></div></header>
+    <p class="sintro reveal">A energia se conserva — mas a Primeira Lei não diz <b>em que direção</b> as coisas acontecem. Por que o café esfria e nunca esquenta sozinho? É a Segunda Lei, com sua grandeza implacável: a <b>entropia</b>.</p>
+
+    <div class="grid2">
+      <div class="panel reveal">
+        <h3 class="blk">A Segunda Lei, em dois enunciados</h3>
+        <div class="note" style="margin-bottom:12px"><b class="t">Clausius</b>O calor <b>não passa espontaneamente</b> de um corpo frio para um corpo quente. (Geladeira só funciona com motor!)</div>
+        <div class="note red"><b class="t">Kelvin–Planck</b>É impossível construir uma máquina que, operando em ciclo, converta <b>todo</b> o calor recebido em trabalho. Sempre sobra rejeito.</div>
+        <h3 class="blk" style="margin-top:16px">Reversível × irreversível</h3>
+        <p style="font-size:.93rem">Uma transformação <b>reversível</b> poderia voltar ao estado inicial sem deixar marcas no universo — idealização de Carnot. Na prática, tudo é <b>irreversível</b>: atrito, expansão livre, misturas, choques… E o motivo é estatístico: os estados “desorganizados” são <b>esmagadoramente mais prováveis</b> que os organizados.</p>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🌪️ Entropia: a medida da desordem</h3>
+        <div style="background:var(--navy);color:#fff;border-radius:12px;padding:14px;text-align:center;margin-bottom:12px"><span class="mth" style="font-size:1.2rem">ΔS = Q/T&nbsp;&nbsp;&nbsp;(unidade: J/K)</span></div>
+        <p style="font-size:.93rem;margin-bottom:10px">Quando um sistema recebe calor <span class="mth">Q</span> à temperatura <span class="mth">T</span> (em kelvin), sua entropia varia de <span class="mth">ΔS = Q/T</span>. O mesmo calor causa <b>mais desordem</b> em quem está frio do que em quem já está quente.</p>
+        <div class="note green"><b class="t">🌌 A grande síntese</b>Em qualquer processo real, a entropia do universo <b>aumenta</b>: <span class="mth">ΔS_universo &gt; 0</span>. A energia se conserva, mas se <b>degrada</b> — fica cada vez menos disponível para virar trabalho. Essa é a seta do tempo.</div>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel reveal">
+        <h3 class="blk">🔄 Simulador: entropia no cotidiano</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Clique em cada situação e pergunte: o inverso acontece sozinho?</p>
+        <details class="entCase"><summary>☕ Café quente esfria na mesa</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b> — o calor flui para o ambiente mais frio. <b style="color:var(--red)">O inverso nunca acontece</b>: café frio não absorve calor do ambiente e esquenta sozinho — isso diminuiria a entropia total.</div></details>
+        <details class="entCase"><summary>🧴 Perfume se espalha pelo quarto</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b> — as moléculas ocupam o estado mais provável. <b style="color:var(--red)">O inverso nunca acontece</b>: o perfume disperso não se recolhe espontaneamente dentro do frasco.</div></details>
+        <details class="entCase"><summary>🧊 Gelo derrete fora do freezer</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b>. <b style="color:var(--red)">O inverso nunca acontece</b>: uma poça d'água ao sol não congela sozinha para devolver calor ao ar quente.</div></details>
+        <details class="entCase"><summary>🥚 Ovo quebra ao cair no chão</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b>. <b style="color:var(--red)">O inverso nunca acontece</b>: os fragmentos não se reúnem e saltam de volta à mesa. Há muito mais maneiras de estar quebrado do que inteiro!</div></details>
+        <details class="entCase"><summary>💨 Gás se expande ocupando o recipiente</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b>. <b style="color:var(--red)">O inverso nunca acontece</b>: o gás não se aglomera sozinho num canto deixando vácuo no resto.</div></details>
+        <details class="entCase"><summary>🚗 Freios esquentam ao parar o carro</summary><div class="eb"><b style="color:var(--green)">Acontece ✔</b> — energia cinética degrada-se em calor. <b style="color:var(--red)">O inverso nunca acontece</b>: os freios não esfriam devolvendo movimento ao carro.</div></details>
+      </div>
+      <div class="panel reveal" data-d="1">
+        <h3 class="blk">🧮 Simulador: variação de entropia</h3>
+        <p style="font-size:.92rem;color:var(--ink2);margin-bottom:12px">Entregue calor <span class="mth">Q</span> a um sistema à temperatura <span class="mth">T</span> e veja a desordem produzida.</p>
+        <div class="ctl"><label for="enQ">calor Q (J)</label><input type="range" id="enQ" min="50" max="2000" step="25" value="1000" aria-label="Calor entregue em joules"><output id="enQO">1000</output></div>
+        <div class="ctl"><label for="enT">temperatura T (K)</label><input type="range" id="enT" min="100" max="800" step="10" value="300" aria-label="Temperatura em kelvin"><output id="enTO">300</output></div>
+        <div class="idEq"><span class="lb">ΔS = Q/T</span><b id="enDS" aria-live="polite">—</b></div>
+        <div class="note"><b class="t">🔎 Experimente</b>Mantenha Q fixo e abaixe T: a mesma energia causa <b>mais entropia</b> em sistemas frios. Por isso o derretimento de gelo “organiza menos” que ferver água já quente.</div>
+        <div class="note red" style="margin-top:12px"><b class="t">🧊 O zero absoluto</b><span class="mth">0 K = −273,15 °C</span> é o limite de mínima energia e mínima desordem. A Termodinâmica afirma: <b>é impossível atingi-lo</b> em um número finito de processos — cada etapa chega mais perto, sem nunca tocar.</div>
+        <details class="desafio">
+          <summary>🧠 Desafio rápido: onde nasce mais entropia?</summary>
+          <div class="dbody">
+            <p>O mesmo calor de <span class="mth">1000 J</span> é entregue a uma fonte a <span class="mth">300 K</span> e a outra a <span class="mth">600 K</span>. Compare as variações de entropia.</p>
+            <div class="dsol"><b>Resolução:</b> <span class="mth">ΔS₁ = 1000/300 ≈ 3,33 J/K</span> e <span class="mth">ΔS₂ = 1000/600 ≈ 1,67 J/K</span>. Na fonte fria, o dobro de entropia — calor “pesa mais desordem” em temperaturas baixas.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIZ ================= -->
+<section id="exercicios" class="darksec">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">🏆</span><div><p class="skick" style="color:var(--amber)">Hora de brilhar</p><h2 style="color:#fff">Sala de exercícios</h2></div></header>
+    <p class="sintro reveal">14 questões comentadas cobrindo todos os objetivos do capítulo. Responda, leia cada comentário e tente o gabarito perfeito!</p>
+    <div class="quiz reveal" data-d="1">
+      <div class="qbar"><i id="qBar"></i></div>
+      <div class="qcard2" id="qCard" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RESUMO ================= -->
+<section id="resumo">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">✂️</span><div><p class="skick">Para colar no caderno</p><h2>Fichas de resumo do capítulo</h2></div></header>
+    <p class="sintro reveal">Dica: esta seção fica ótima <b>impressa</b> (Ctrl+P) para montar o caderno de revisão.</p>
+    <div class="fichas reveal" data-d="1">
+      <div class="ficha"><h4>1 · Trabalho e 1ª Lei</h4><ul style="font-size:.85rem">
+        <li class="mth">τ = p·ΔV (isobárica)</li><li>τ = área sob a curva no p×V</li><li class="mth">ΔU = Q − τ</li><li>Q &gt; 0: recebe calor · τ &gt; 0: expande</li><li class="mth">1 cal = 4,186 J</li></ul></div>
+      <div class="ficha"><h4>2 · Transformações</h4><ul style="font-size:.85rem">
+        <li>Isocórica: τ = 0, ΔU = Q</li><li>Isobárica: τ = p·ΔV</li><li>Isotérmica: ΔU = 0, Q = τ</li><li>Adiabática: Q = 0, ΔU = −τ</li><li>Ciclo: ΔU = 0, τ = área interna</li></ul></div>
+      <div class="ficha"><h4>3 · Máquinas térmicas</h4><ul style="font-size:.85rem">
+        <li class="mth">τ = Q_q − Q_f</li><li class="mth">η = 1 − Q_f/Q_q &lt; 1</li><li>Frigorífica: Q_q = Q_f + τ, ω = Q_f/τ</li><li class="mth">η_C = 1 − T_f/T_q (kelvin!)</li><li>Carnot: máximo teórico</li></ul></div>
+      <div class="ficha"><h4>4 · 2ª Lei e entropia</h4><ul style="font-size:.85rem">
+        <li>Calor não sobe sozinho (frio→quente)</li><li>Processos reais: irreversíveis</li><li class="mth">ΔS = Q/T · unidade J/K</li><li class="mth">ΔS_universo &gt; 0</li><li>0 K: inatingível</li></ul></div>
+      <div class="ficha"><h4>5 · Fórmulas &amp; constantes</h4><ul style="font-size:.85rem">
+        <li class="mth">U = (3/2)·n·R·T (monoatômico)</li><li class="mth">p·V = n·R·T</li><li class="mth">T(K) = T(°C) + 273</li><li class="mth">0 K = −273,15 °C</li><li>τ_ciclo horário: motor</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BNCC ================= -->
+<section id="bncc" style="padding-top:30px">
+  <div class="wrap">
+    <header class="shead reveal"><span class="snum">📜</span><div><p class="skick">Alinhamento oficial</p><h2>Habilidades BNCC mobilizadas</h2></div></header>
+    <p class="sintro reveal">Habilidades da Base Nacional Comum Curricular trabalhadas neste capítulo (descrições sintetizadas para fins didáticos — consulte o texto oficial da BNCC).</p>
+    <div class="grid3">
+      <div class="bncc reveal"><span class="code">EM13CNT101</span><span class="bdg b-blue">Energia</span>
+        <p>Analisar e representar transformações e conservações de energia em sistemas naturais e produtivos, avaliando o papel do calor, do trabalho e das grandezas termodinâmicas.</p>
+        <div class="in">Neste capítulo: temas 7.1 a 7.4 — calor, trabalho, Primeira Lei e máquinas térmicas.</div></div>
+      <div class="bncc reveal" data-d="1"><span class="code">EM13CNT102</span><span class="bdg b-green">Previsões e intervenções</span>
+        <p>Realizar previsões, avaliar intervenções e analisar situações que envolvem fenômenos térmicos, identificando as variáveis físicas relevantes e seus efeitos.</p>
+        <div class="in">Neste capítulo: transformações gasosas, rendimento de máquinas e aplicações do cotidiano.</div></div>
+      <div class="bncc reveal" data-d="2"><span class="code">EM13CNT301</span><span class="bdg b-red">Investigação</span>
+        <p>Construir questões, formular hipóteses, previsões e estimativas sobre fenômenos naturais, com base em modelos e na linguagem científica.</p>
+        <div class="in">Neste capítulo: temas 7.2 e 7.5 — Primeira Lei, entropia e irreversibilidade.</div></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="qcard reveal"><p>“O que não posso criar, não compreendo.”</p><cite>— Richard Feynman (encontrada em seu quadro-negro, 1988)</cite></div>
+    <div class="fgrid">
+      <div><b>Prof. Anderson Daniel</b> · Física<br>Capítulo 7 — As Leis da Termodinâmica · 3º Bimestre</div>
+      <div style="text-align:center"><b>Colégio Nova Era</b><br>Sistema Farias Brito de Ensino</div>
+      <div style="text-align:right">Física I · 1ª série · Ensino Médio<br><a href="index.html" style="color:var(--amber)">← Central da Física</a> · <a href="#topo" style="color:var(--amber)">Voltar ao topo ↑</a></div>
+    </div>
+    <p style="text-align:center;font-size:.78rem;margin-top:26px;color:#7d90b5">Material pedagógico interativo · Aqueça, expanda, transforme — a energia de estudar nunca se perde. 🔥</p>
+  </div>
+</footer>
+<button id="toTop" aria-label="Voltar ao topo">↑</button>
+
+<script>
+/* ================= HELPERS ================= */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fnum=(x,d=2)=>x.toLocaleString('pt-BR',{maximumFractionDigits:d});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+
+/* ================= NAV ================= */
+const navProg=$('#navProg');
+addEventListener('scroll',()=>{
+  const h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight);
+  navProg.style.width=(p*100)+'%';
+  $('#toTop').classList.toggle('show',h.scrollTop>600);
+},{passive:true});
+$('#toTop').onclick=()=>scrollTo({top:0,behavior:RM?'auto':'smooth'});
+const secIO=new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){$$('.links a:not(.homeLink)').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}
+}),{rootMargin:'-40% 0px -50% 0px'});
+['objetivos','s71','s72','s73','s74','s75','exercicios','resumo','bncc'].forEach(id=>{const s=document.getElementById(id);if(s)secIO.observe(s)});
+$('#mqTrack').innerHTML+=$('#mqTrack').innerHTML;
+
+/* ================= HERO: PISTÃO ANIMADO ================= */
+(function(){
+  const cv=$('#heroCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,t=1;
+  const parts=[];
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-28;H=Math.min(400,Math.max(300,W*.8));
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+    if(!parts.length)for(let i=0;i<12;i++)parts.push({x:Math.random(),y:Math.random(),vx:(Math.random()-.5)*.012,vy:(Math.random()-.5)*.012});
+  }
+  function arrow(x1,y1,x2,y2,color,label,lx,ly){
+    ctx.strokeStyle=color;ctx.fillStyle=color;ctx.lineWidth=4;
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+    const a=Math.atan2(y2-y1,x2-x1);
+    ctx.beginPath();ctx.moveTo(x2,y2);
+    ctx.lineTo(x2-12*Math.cos(a-0.4),y2-12*Math.sin(a-0.4));
+    ctx.lineTo(x2-12*Math.cos(a+0.4),y2-12*Math.sin(a+0.4));ctx.fill();
+    ctx.font='700 12px JetBrains Mono';ctx.fillText(label,lx,ly);
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const cylX=W*0.30,cylW=W*0.40,top=H*0.16,bot=H*0.88;
+    const pistonY=top+(bot-top)*(0.32+0.16*Math.sin(t));
+    ctx.fillStyle='rgba(255,181,36,.13)';ctx.fillRect(cylX,pistonY,cylW,bot-pistonY);
+    ctx.fillStyle='#ffd27a';
+    parts.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>1)p.vx*=-1;if(p.y<0||p.y>1)p.vy*=-1;
+      p.x=Math.max(0,Math.min(1,p.x));p.y=Math.max(0,Math.min(1,p.y));
+      const px=cylX+8+p.x*(cylW-16),py=pistonY+10+p.y*(bot-pistonY-20);
+      ctx.beginPath();ctx.arc(px,py,3.2,0,7);ctx.fill();
+    });
+    ctx.strokeStyle='rgba(200,220,255,.85)';ctx.lineWidth=3;
+    ctx.beginPath();ctx.moveTo(cylX,top-30);ctx.lineTo(cylX,bot);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cylX+cylW,top-30);ctx.lineTo(cylX+cylW,bot);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(cylX-6,bot);ctx.lineTo(cylX+cylW+6,bot);ctx.stroke();
+    ctx.fillStyle='#cfe0ff';ctx.fillRect(cylX+3,pistonY-9,cylW-6,11);
+    ctx.strokeStyle='#cfe0ff';ctx.lineWidth=5;
+    ctx.beginPath();ctx.moveTo(cylX+cylW/2,pistonY-9);ctx.lineTo(cylX+cylW/2,top-34);ctx.stroke();
+    const midY=(pistonY+bot)/2;
+    arrow(cylX-72,midY,cylX-10,midY,'#ffb524','Q (calor)',cylX-118,midY-14);
+    arrow(cylX+cylW/2,pistonY-44,cylX+cylW/2,pistonY-84,'#6ea8ff','τ (trabalho)',cylX+cylW/2+10,pistonY-64);
+    ctx.fillStyle='rgba(200,220,255,.7)';ctx.font='600 11px JetBrains Mono';
+    ctx.fillText('gás',cylX+cylW-42,bot-12);
+  }
+  size();addEventListener('resize',()=>{size();draw()});
+  if(RM){draw()}
+  else{(function anim(){t+=0.025;draw();requestAnimationFrame(anim)})()}
+})();
+
+/* ================= OBJETIVOS ================= */
+(function(){
+  const O=[["Compreender a relação entre calor e trabalho","7.1"],["Obter o trabalho em transformação isobárica pela definição e pelo diagrama p×V","7.1"],["Analisar o trabalho em transformação isobárica","7.1"],["Generalizar o trabalho para uma transformação qualquer (área no p×V)","7.1"],["Conceituar energia interna de um sistema","7.2"],["Relacionar a variação da energia interna com a temperatura","7.2"],["Enunciar a Primeira Lei da Termodinâmica","7.2"],["Analisar transformações isotérmicas, isobáricas, isocóricas e adiabáticas pela 1ª Lei","7.3"],["Determinar o trabalho de uma transformação cíclica pelo diagrama p×V","7.3"],["Compreender as relações entre calor e trabalho nas transformações cíclicas","7.3"],["Conceituar transformações reversíveis e irreversíveis","7.5"],["Analisar a probabilidade de transformações recíprocas no cotidiano","7.5"],["Enunciar a Segunda Lei da Termodinâmica","7.5"],["Compreender as relações entre calor e trabalho nas máquinas térmicas","7.4"],["Avaliar o rendimento de máquinas térmicas e a eficiência de frigoríficas","7.4"],["Explicar o ciclo de Carnot","7.4"],["Compreender a impossibilidade de atingir o zero absoluto","7.5"],["Compreender a tendência natural do Universo à maior desordem","7.5"],["Conceituar entropia e relacionar ΔS com calor e temperatura","7.5"],["Conhecer a unidade de medida de entropia","7.5"]];
+  $('#objList').innerHTML=O.map((o,i)=>`<div class="obj reveal" data-d="${i%3}"><span class="n">${String(i+1).padStart(2,'0')}</span><div>${o[0]}<div class="tags"><span class="bdg b-blue">tema ${o[1]}</span></div></div></div>`).join('');
+  $$('#objList .reveal').forEach(el=>RM?el.classList.add('in'):io.observe(el));
+})();
+
+/* ================= SIMULADOR p×V (7.1) ================= */
+(function(){
+  const cv=$('#pvCanvas'),ctx=cv.getContext('2d');
+  let W,H,dpr,mode='isobarica';
+  const G=5/3;
+  const P={p:3,V1:2,V2:6,Vc:3,p1:3,p2:6,nRT:800,r:2,pA:4,rA:2,pH:6,pL:2,V1c:2,V2c:6};
+  function size(){
+    dpr=devicePixelRatio||1;W=cv.parentElement.clientWidth-52;H=320;
+    cv.width=W*dpr;cv.height=H*dpr;cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+  function sample(fn,a,b){
+    const lo=Math.min(a,b),hi=Math.max(a,b),pts=[];
+    for(let i=0;i<=60;i++){const V=lo+(hi-lo)*i/60;pts.push([V,fn(V)])}
+    if(a>b)pts.reverse();
+    return pts;
+  }
+  function modePts(){
+    if(mode==='isobarica')return{pts:[[P.V1,P.p],[P.V2,P.p]],fill:'under'};
+    if(mode==='isocorica')return{pts:[[P.Vc,P.p1],[P.Vc,P.p2]],fill:null};
+    if(mode==='isotermica')return{pts:sample(V=>P.nRT/(100*V),P.V1,P.V1*P.r),fill:'under'};
+    if(mode==='adiabatica')return{pts:sample(V=>P.pA*Math.pow(P.V1/V,G),P.V1,P.V1*P.rA),fill:'under'};
+    if(mode==='ciclica')return{rect:[P.V1c,P.pL,P.V2c,P.pH],fill:'rect'};
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const mp=modePts();
+    let Vmax=4,pmax=4;
+    if(mp.rect){Vmax=mp.rect[2];pmax=mp.rect[3]}
+    else mp.pts.forEach(pt=>{Vmax=Math.max(Vmax,pt[0]);pmax=Math.max(pmax,pt[1])});
+    Vmax*=1.25;pmax*=1.25;
+    const X=v=>56+(v/Vmax)*(W-86),Y=p=>H-44-(p/pmax)*(H-74);
+    ctx.strokeStyle='#e4ebf5';ctx.lineWidth=1;
+    for(let i=1;i<=4;i++){const gv=Vmax*i/5,gp=pmax*i/5;
+      ctx.beginPath();ctx.moveTo(X(gv),Y(0));ctx.lineTo(X(gv),Y(pmax*.96));ctx.stroke();
+      ctx.beginPath();ctx.moveTo(X(0),Y(gp));ctx.lineTo(X(Vmax),Y(gp));ctx.stroke();}
+    ctx.strokeStyle='#152440';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(Vmax),Y(0));ctx.stroke();
+    ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(0),Y(pmax));ctx.stroke();
+    ctx.fillStyle='#42536e';ctx.font='600 11px JetBrains Mono';
+    ctx.fillText('V (10⁻³ m³)',W-118,Y(0)+28);ctx.fillText('p (10⁵ Pa)',X(0)+8,Y(pmax)+12);
+    if(mp.fill==='under'&&mp.pts.length){
+      ctx.beginPath();ctx.moveTo(X(mp.pts[0][0]),Y(0));
+      mp.pts.forEach(pt=>ctx.lineTo(X(pt[0]),Y(pt[1])));
+      ctx.lineTo(X(mp.pts[mp.pts.length-1][0]),Y(0));ctx.closePath();
+      ctx.fillStyle='rgba(43,98,234,.14)';ctx.fill();
+    }
+    if(mp.fill==='rect'){
+      ctx.fillStyle='rgba(255,181,36,.25)';
+      ctx.fillRect(X(mp.rect[0]),Y(mp.rect[3]),X(mp.rect[2])-X(mp.rect[0]),Y(mp.rect[1])-Y(mp.rect[3]));
+    }
+    ctx.strokeStyle=mode==='ciclica'?'#e8491f':'#2b62ea';ctx.lineWidth=3;ctx.lineJoin='round';
+    if(mp.rect){ctx.strokeRect(X(mp.rect[0]),Y(mp.rect[3]),X(mp.rect[2])-X(mp.rect[0]),Y(mp.rect[1])-Y(mp.rect[3]));}
+    else{ctx.beginPath();mp.pts.forEach((pt,i)=>i?ctx.lineTo(X(pt[0]),Y(pt[1])):ctx.moveTo(X(pt[0]),Y(pt[1])));ctx.stroke();}
+  }
+  function up(){
+    draw();
+    let tau=0,f='',cls='';
+    if(mode==='isobarica'){tau=P.p*(P.V2-P.V1)*100;
+      f=`τ = p·ΔV = ${fnum(P.p,1)}×10⁵ · ${fnum(P.V2-P.V1,1)}×10⁻³`;}
+    if(mode==='isocorica'){tau=0;f='ΔV = 0 ⟹ nenhuma área sob a curva'}
+    if(mode==='isotermica'){tau=P.nRT*Math.log(P.r);
+      f=`τ = nRT·ln(V₂/V₁) = ${fnum(P.nRT,0)} · ln(${fnum(P.r,2)})`;}
+    if(mode==='adiabatica'){const p2=P.pA*Math.pow(1/P.rA,G),V2=P.V1*P.rA;
+      tau=(P.pA*P.V1-p2*V2)/(G-1)*100;
+      f=`τ = (p₁V₁ − p₂V₂)/(γ−1), γ = 5/3 → p₂ = ${fnum(p2,2)}×10⁵ Pa`;}
+    if(mode==='ciclica'){tau=(P.pH-P.pL)*(P.V2c-P.V1c)*100;
+      f=`τ = Δp·ΔV = ${fnum(P.pH-P.pL,1)}×10⁵ · ${fnum(P.V2c-P.V1c,1)}×10⁻³ · sentido horário ⟹ motor`;}
+    if(tau>0)cls='τ &gt; 0: o gás <b>realiza</b> trabalho (expansão domina).';
+    else if(tau<0)cls='τ &lt; 0: realizam trabalho <b>sobre</b> o gás (compressão domina).';
+    else cls='τ = 0: sem trabalho trocado.';
+    $('#pvVal').innerHTML=`τ = ${fnum(tau,0)} J`;
+    $('#pvExp').innerHTML=`${f} ⟹ ${cls}`;
+  }
+  function buildCtls(){
+    const box=$('#pvCtls');let h='';
+    const row=(id,lb,min,max,step,val)=>`<div class="ctl"><label for="${id}">${lb}</label><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${val}" aria-label="${lb}"><output id="${id}O">${val}</output></div>`;
+    if(mode==='isobarica')h=row('pvP','pressão p (10⁵ Pa)',1,8,.5,P.p)+row('pvV1','V₁ (10⁻³ m³)',1,4,.5,P.V1)+row('pvV2','V₂ (10⁻³ m³)',1,8,.5,P.V2);
+    if(mode==='isocorica')h=row('pvVc','V (10⁻³ m³)',1,8,.5,P.Vc)+row('pvP1','p₁ (10⁵ Pa)',1,8,.5,P.p1)+row('pvP2','p₂ (10⁵ Pa)',1,8,.5,P.p2);
+    if(mode==='isotermica')h=row('pvNRT','nRT (J)',200,1500,50,P.nRT)+row('pvV1i','V₁ (10⁻³ m³)',1,4,.5,P.V1)+row('pvR','V₂/V₁',0.4,3,.05,P.r);
+    if(mode==='adiabatica')h=row('pvPA','p₁ (10⁵ Pa)',1,8,.5,P.pA)+row('pvRA','V₂/V₁',0.4,3,.05,P.rA);
+    if(mode==='ciclica')h=row('pvPH','p alta (10⁵ Pa)',2,9,.5,P.pH)+row('pvPL','p baixa (10⁵ Pa)',1,8,.5,P.pL)+row('pvV1c','V₁ (10⁻³ m³)',1,3,.5,P.V1c)+row('pvV2c','V₂ (10⁻³ m³)',4,9,.5,P.V2c);
+    box.innerHTML=h;
+    const bind=(id,key)=>{const el=$('#'+id);el.addEventListener('input',()=>{P[key]=+el.value;$('#'+id+'O').textContent=el.value;up();});};
+    if(mode==='isobarica'){bind('pvP','p');bind('pvV1','V1');bind('pvV2','V2')}
+    if(mode==='isocorica'){bind('pvVc','Vc');bind('pvP1','p1');bind('pvP2','p2')}
+    if(mode==='isotermica'){bind('pvNRT','nRT');bind('pvV1i','V1');bind('pvR','r')}
+    if(mode==='adiabatica'){bind('pvPA','pA');bind('pvRA','rA')}
+    if(mode==='ciclica'){bind('pvPH','pH');bind('pvPL','pL');bind('pvV1c','V1c');bind('pvV2c','V2c')}
+  }
+  $$('#pvModes .pill').forEach(b=>b.onclick=()=>{
+    mode=b.dataset.m;$$('#pvModes .pill').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+    buildCtls();up();
+  });
+  addEventListener('resize',()=>{size();draw()});
+  size();buildCtls();up();
+})();
+
+/* ================= BANCADA DA 1ª LEI (7.2) ================= */
+(function(){
+  const qS=$('#flQ'),tS=$('#flT');
+  function up(){
+    const Q=+qS.value,T=+tS.value,U=Q-T;
+    $('#flQO').value=Q;$('#flTO').value=T;
+    $('#flU').textContent=`ΔU = ${fnum(Q,0)} − ${fnum(T,0)} = ${U>=0?'+':''}${fnum(U,0)} J`;
+    const w=Math.max(4,Math.min(100,(U+1500)/3000*100));
+    const bar=$('#flBar');bar.style.width=w+'%';
+    bar.style.background=U>0?'linear-gradient(90deg,#ffb524,#e8491f)':U<0?'linear-gradient(90deg,#6ea8ff,#2b62ea)':'#98a6bd';
+    $('#flMsg').innerHTML=U>0?'🔥 A energia interna <b>aumentou</b> ⟹ a temperatura do gás <b>SOBE</b>.'
+      :U<0?'🧊 A energia interna <b>diminuiu</b> ⟹ a temperatura do gás <b>CAI</b>.'
+      :'🌡️ Energia interna <b>constante</b> ⟹ transformação <b>isotérmica</b> (T constante).';
+  }
+  qS.addEventListener('input',up);tS.addEventListener('input',up);
+  $$('#flPresets .pill').forEach(p=>p.onclick=()=>{qS.value=p.dataset.q;tS.value=p.dataset.t;up();});
+  up();
+})();
+
+/* ================= MÁQUINA TÉRMICA (7.4) ================= */
+(function(){
+  const qS=$('#hmQq'),fS=$('#hmQf');
+  function up(){
+    let Qq=+qS.value,Qf=+fS.value;
+    fS.max=Qq;
+    if(Qf>Qq){Qf=Qq;fS.value=Qf;}
+    $('#hmQqO').value=Qq;$('#hmQfO').value=Qf;
+    const tau=Qq-Qf,eta=Qq>0?tau/Qq*100:0;
+    $('#hmTau').textContent=fnum(tau,0)+' J';
+    $('#hmEta').textContent=fnum(eta,1)+'%';
+    $('#hmBq').style.height=(Qq/2000*110)+'px';
+    $('#hmBt').style.height=Math.max(4,tau/2000*110)+'px';
+    $('#hmBf').style.height=Math.max(4,Qf/2000*110)+'px';
+    $('#hmMsg').innerHTML=eta<1
+      ?'Como manda a 2ª Lei: parte do calor é sempre rejeitada à fonte fria. η &lt; 100%, sempre.'
+      :'⚠️ Q_f = 0 violaria a Segunda Lei — nenhuma máquina real faz isso!';
+  }
+  qS.addEventListener('input',up);fS.addEventListener('input',up);
+  $$('#hmPresets .pill').forEach(p=>p.onclick=()=>{qS.value=p.dataset.q;fS.value=p.dataset.f;up();});
+  up();
+})();
+
+/* ================= CARNOT (7.4) ================= */
+(function(){
+  const tq=$('#cnTq'),tf=$('#cnTf');
+  function up(){
+    let Tq=+tq.value,Tf=+tf.value;
+    tf.max=Tq-10;
+    if(Tf>=Tq){Tf=Tq-20;tf.value=Tf;}
+    $('#cnTqO').value=Tq;$('#cnTfO').value=Tf;
+    const eta=(1-Tf/Tq)*100;
+    $('#cnEta').textContent=fnum(eta,1)+'%';
+    $('#cnDeg').textContent=`${fnum(Tq-273,0)} °C / ${fnum(Tf-273,0)} °C`;
+  }
+  tq.addEventListener('input',up);tf.addEventListener('input',up);
+  up();
+})();
+
+/* ================= ENTROPIA (7.5) ================= */
+(function(){
+  const qS=$('#enQ'),tS=$('#enT');
+  function up(){
+    const Q=+qS.value,T=+tS.value;
+    $('#enQO').value=Q;$('#enTO').value=T;
+    $('#enDS').textContent=fnum(Q/T,2)+' J/K';
+  }
+  qS.addEventListener('input',up);tS.addEventListener('input',up);
+  up();
+})();
+
+/* ================= QUIZ ================= */
+(function(){
+  const Q=[
+   {c:'Trabalho',q:'Um gás expande isobaricamente sob p = 2×10⁵ Pa e seu volume aumenta 0,01 m³. O trabalho realizado pelo gás é:',o:['20 J','200 J','2000 J','20000 J'],a:2,e:'τ = p·ΔV = 2×10⁵ · 10⁻² = 2000 J. Expansão ⟹ τ > 0.'},
+   {c:'Primeira Lei',q:'Um gás recebe 500 J de calor e realiza 200 J de trabalho. Sua energia interna:',o:['aumenta 700 J','aumenta 300 J','diminui 300 J','não muda'],a:1,e:'ΔU = Q − τ = 500 − 200 = 300 J > 0: a energia interna (e a temperatura) sobe.'},
+   {c:'Transformações',q:'Na transformação isotérmica de um gás ideal:',o:['Q = 0','τ = 0','ΔU = 0 e Q = τ','ΔU = Q'],a:2,e:'T constante ⟹ ΔU = 0. Pela 1ª Lei: Q = τ — todo calor recebido vira trabalho.'},
+   {c:'Transformações',q:'Na transformação isocórica (volume constante):',o:['τ = 0 e ΔU = Q','Q = 0','ΔU = 0','τ e Q são sempre nulos'],a:0,e:'ΔV = 0 ⟹ τ = 0. Toda energia entra ou sai exclusivamente como calor: ΔU = Q.'},
+   {c:'Transformações',q:'Na expansão adiabática de um gás ideal:',o:['o gás aquece','o gás esfria','a temperatura não muda','o volume fica constante'],a:1,e:'Q = 0 e τ > 0 ⟹ ΔU = −τ < 0: a energia interna cai e o gás esfria. É o princípio do spray gelado!'},
+   {c:'Ciclos',q:'O trabalho líquido de uma transformação cíclica é numericamente igual:',o:['a zero, sempre','à área interna do ciclo no diagrama p×V','à maior pressão do ciclo','ao produto p·V do estado inicial'],a:1,e:'Num ciclo ΔU = 0 ⟹ Q_líq = τ. E τ é a área envolvida pelo ciclo no p×V (horário: motor, τ > 0).'},
+   {c:'Máquinas',q:'Uma máquina recebe 1000 J da fonte quente e rejeita 600 J à fonte fria. Seu rendimento é:',o:['60%','40%','160%','100%'],a:1,e:'τ = 1000 − 600 = 400 J. η = τ/Q_q = 400/1000 = 40%.'},
+   {c:'Máquinas',q:'O rendimento máximo (Carnot) de uma máquina operando entre 600 K e 300 K é:',o:['25%','33%','50%','100%'],a:2,e:'η_C = 1 − T_f/T_q = 1 − 300/600 = 50%. Temperaturas SEMPRE em kelvin!'},
+   {c:'Segunda Lei',q:'Segundo o enunciado de Clausius da Segunda Lei:',o:['o calor flui espontaneamente do frio para o quente','o calor não passa espontaneamente do corpo frio para o quente','todo calor pode ser convertido em trabalho','a entropia sempre diminui'],a:1,e:'Calor "subir" de temperatura sozinho, jamais — só com trabalho externo (é o que faz a geladeira).'},
+   {c:'Entropia',q:'A unidade de medida da entropia no SI é:',o:['joule (J)','joule por kelvin (J/K)','watt (W)','newton-metro (N·m)'],a:1,e:'ΔS = Q/T: joule dividido por kelvin ⟹ J/K.'},
+   {c:'Segunda Lei',q:'Sobre o zero absoluto (0 K), a Termodinâmica afirma que:',o:['é facilmente atingido em laboratório','foi atingido em 1824 por Carnot','não pode ser atingido em um número finito de processos','equivale a 0 °C'],a:2,e:'0 K = −273,15 °C e é um limite inatingível — cada etapa de resfriamento chega mais perto, sem nunca tocar.'},
+   {c:'Máquinas',q:'Numa máquina frigorífica, o calor rejeitado à fonte quente:',o:['é menor que o retirado da fonte fria','é igual ao retirado da fonte fria','é maior que o retirado da fonte fria','não existe'],a:2,e:'Q_q = Q_f + τ: o motor injeta trabalho, então a fonte quente recebe MAIS calor do que a fria perdeu.'},
+   {c:'Segunda Lei',q:'A expansão livre de um gás para o vácuo é um exemplo clássico de transformação:',o:['reversível','irreversível','isobárica','isocórica'],a:1,e:'O gás jamais volta sozinho para o canto inicial: os estados desordenados são esmagadoramente mais prováveis.'},
+   {c:'Unidades',q:'Sabendo que 1 cal = 4,186 J, a quantidade de calor 200 cal equivale a aproximadamente:',o:['200 J','84 J','837 J','4186 J'],a:2,e:'200 × 4,186 ≈ 837 J. Joule determinou esse equivalente mecânico do calor no século XIX.'}
+  ];
+  let qi=0,score=0,answered=false;
+  const card=$('#qCard'),bar=$('#qBar');
+  function render(){
+    answered=false;const q=Q[qi];
+    bar.style.width=(qi/Q.length*100)+'%';
+    card.innerHTML=`
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
+        <span class="bdg b-blue">${q.c}</span>
+        <span class="mth" style="font-size:.85rem;color:var(--ink2)">Questão ${qi+1} de ${Q.length} · Acertos: <b style="color:var(--green)">${score}</b></span>
+      </div>
+      <h3 style="font-size:1.15rem;margin-bottom:16px">${q.q}</h3>
+      ${q.o.map((o,i)=>`<button class="qopt" data-i="${i}">${String.fromCharCode(65+i)}) <span class="mth">${o}</span></button>`).join('')}
+      <div class="qexp" id="qExp"></div>
+      <div style="text-align:right;margin-top:14px"><button class="btn" id="qNext" disabled>${qi===Q.length-1?'Ver resultado 🏁':'Próxima ▶'}</button></div>`;
+    card.querySelectorAll('.qopt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    $('#qNext').onclick=()=>{qi++;qi<Q.length?render():result()};
+  }
+  function pick(i){
+    if(answered)return;answered=true;const q=Q[qi],opts=card.querySelectorAll('.qopt');
+    opts.forEach(o=>o.style.cursor='default');
+    if(i===q.a){score++;opts[i].classList.add('ok')}
+    else{opts[i].classList.add('bad');opts[q.a].classList.add('ok')}
+    const ex=$('#qExp');
+    ex.innerHTML=`<b>${i===q.a?'✅ Isso aí!':'❌ Quase lá!'}</b> ${q.e}`;ex.classList.add('show');
+    $('#qNext').disabled=false;
+  }
+  function result(){
+    bar.style.width='100%';
+    const pct=Math.round(score/Q.length*100);
+    let msg=pct>=92?'🚀 Domínio TERMODINÂMICO! Calor, trabalho e entropia na ponta da língua.':
+            pct>=75?'💪 Muito bom! Revise apenas as questões comentadas que errou.':
+            pct>=50?'📈 Bom caminho! Volte aos simuladores de p×V e às máquinas térmicas.':
+                    '🔥 Toda máquina começa fria. Refaça o percurso — a energia de estudar nunca se perde!';
+    card.innerHTML=`<div style="text-align:center;padding:16px 6px">
+      <p style="font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--ink2)">Resultado final</p>
+      <p class="bignum" style="font-size:3rem;margin:8px 0">${score}<span style="font-size:1.4rem;color:var(--ink2)">/${Q.length}</span></p>
+      <div class="qbar" style="max-width:280px;margin:0 auto 16px;background:#e2e9f3"><i style="width:${pct}%;background:linear-gradient(90deg,var(--blue),var(--green))"></i></div>
+      <p style="font-size:1.02rem;margin-bottom:20px">${msg}</p>
+      <button class="btn" id="qRe">🔄 Tentar novamente</button></div>`;
+    $('#qRe').onclick=()=>{qi=0;score=0;render()};
+  }
+  render();
+})();
+</script>
+</body>
+</html>
